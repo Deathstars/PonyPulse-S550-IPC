@@ -1,8 +1,8 @@
-# Sprinted · S550 IPC
+# PonyPulse · Mustang S550 digital instrument cluster
 
-**Beta 3** brings live, one-decimal battery voltage to the Mustang digital instrument cluster. It keeps the ten layouts, steering-wheel cards and animated drive-mode selectors from GT22T.
+**PonyPulse** brings ten layouts, steering-wheel cards and animated drive-mode selectors to the Mustang S550 digital instrument cluster. **Beta 3** builds on GT22T with live battery voltage displayed to one decimal place.
 
-[Download Beta 3](https://github.com/Deathstars/Sprinted-S550-IPC/releases/tag/beta-3) · [Five firmware files](Firmware/) · [Watch the full demo](Videos/Sprinted%20Beta%203.mp4) · [Card clips](Videos/Cards/) · [FORScan and speed signs](#speed-limit-signs-and-forscan) · [Cluster configuration](Cluster_Config.Md) · [Checksums](Firmware/SHA256SUMS)
+[Download Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC/releases/tag/beta-3) · [Five firmware files](Firmware/) · [Watch the full demo](Videos/Sprinted%20Beta%203.mp4) · [Card clips](Videos/Cards/) · [FORScan and speed signs](#speed-limit-signs-and-forscan) · [Cluster configuration](Cluster_Config.Md) · [Checksums](Firmware/SHA256SUMS)
 
 ![Twin Cowl Wide showing RPM, third gear, digital speed, three live gauges and the road inset](Screens/Twin-Cowl-Wide.png)
 
@@ -15,6 +15,8 @@ The owner drove **GT22T** in a **2021 Mustang GT with a manual transmission** an
 ## Watch the cluster
 
 The **1 min 59 s** combined video has 22 chapters. The first six cover acceleration and drive modes. The remaining 16 are also available as individual clips.
+
+The videos were recorded under the project's original name, **Sprinted**. They show the same Beta 3 firmware released here as PonyPulse.
 
 | Video | What to look for |
 | --- | --- |

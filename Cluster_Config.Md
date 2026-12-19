@@ -1,6 +1,6 @@
 # S550 digital cluster configuration in FORScan
 
-This reference covers the **Sprinted Beta 3** instrument cluster (IPC, module `720`), final build `Beta3B`. The firmware reads one As-Built bit for transmission type and another for the primary speedometer unit.
+This reference covers the **PonyPulse Beta 3** instrument cluster (IPC, module `720`), final build `Beta3B`. The firmware reads one As-Built bit for transmission type and another for the primary speedometer unit.
 
 This reference comes from static inspection of the Beta 3 JF and JD firmware. See [camera and speed-limit settings](README.md#speed-limit-signs-and-forscan) for the separate IPMA module.
 
