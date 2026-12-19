@@ -1,0 +1,172 @@
+# Sprinted · S550 IPC
+
+**Beta 3** brings live, one-decimal battery voltage to the Mustang digital instrument cluster. It keeps the ten layouts, steering-wheel cards and animated drive-mode selectors from GT22T.
+
+[Download Beta 3](https://github.com/Deathstars/Sprinted-S550-IPC/releases/tag/beta-3) · [Five firmware files](Firmware/) · [Watch the full demo](Videos/Sprinted%20Beta%203.mp4) · [Card clips](Videos/Cards/) · [Checksums](Firmware/SHA256SUMS)
+
+![Twin Cowl Wide showing RPM, third gear, digital speed, three live gauges and the road inset](Screens/Twin-Cowl-Wide.png)
+
+### The road-test milestone
+
+The owner drove **GT22T** in a **2021 Mustang GT with a manual transmission** and a **2018 Mustang EcoBoost with an automatic**. They reported a highly responsive, stable cluster and very good overall functionality in both cars. This is the project's road-tested baseline.
+
+**Beta 3 has been checked offline.** The new voltage display still needs an in-car comparison with a matching diagnostic reading. The footage below comes from the packaged cluster software running in QNX with simulated inputs. It contains no footage or telemetry from either road test.
+
+## Watch the cluster
+
+The **1 min 59 s** combined video has 22 chapters. The first six cover acceleration and drive modes. The remaining 16 are also available as individual clips.
+
+| Video | What to look for |
+| --- | --- |
+| [Complete demonstration](Videos/Sprinted%20Beta%203.mp4) · [Chapter times](Videos/Sprinted%20Beta%203.csv) | Acceleration, then the mode selectors, then the cards. Use the chapter list in a compatible player to jump to any view. |
+| [Acceleration and drive modes](Videos/Acceleration%20and%20drive%20modes.mp4) | Twin Cowl Wide, Fox Body and Ford GT follow the same 12–154 km/h ramp. Watch the RPM drop at each shift from first to fourth and the speed continue to climb. Each selector then steps through seven modes. |
+| [Card tour](Videos/Card%20tour.mp4) · [Individual clips](Videos/Cards/) | The standard gauge pages, the four Ford GT positions, battery signal loss and recovery, both trip computers and tire pressure. |
+
+The native 1920 × 720 instrument panel sits inside a 1080p frame. Titles and the progress line are outside the display. Playback uses presentation order with brief holds and slower card sequences for readability. The videos are silent. Timing in the edit does not measure vehicle acceleration, display latency or frame rate in a car. Some synthetic fields, including trip totals and the other Gauge Detail rows, stay at zero.
+
+## What's new in Beta 3
+
+**Battery voltage keeps one decimal place without rounding up.** The display uses the existing filtered gauge signal. For an indicated 12.59 V it shows **12.5 V**. At 12.99 V it shows **12.9 V**, and 13 V appears as **13.0 V**. Accuracy still depends on the vehicle's sensor and filtering.
+
+[Watch the signal disappear and recover](Videos/Cards/Battery%20voltage.mp4) · [Inspect all voltage cases](Evidence/Voltage.csv)
+
+- The header, dial, Ford and custom detail pages, Ford GT readings and the Min, Now and Max columns use the same tenths rule.
+- The existing gauge reports a position on an 8–18 V scale at 100 counts per volt. Valid positions run from 1 through 999. Integer tenths are `80 + floor(count / 10)`. The number clears on an invalid or clamped sample. A separate unit label can remain visible.
+- The application updates the battery display even when a different page owns the regular gauges. The change reuses the existing sample and refresh path. Charging, battery management, needle calibration, vehicle messages and warning thresholds are unchanged.
+
+## Choosing a layout
+
+Open **Pony → Cluster Appearance**. Highlight a row and press **OK** to apply it. Twin Cowl and Twin Cowl Wide have separate saved choices. The appearance sets the instrument design. The car's drive-mode control selects the driving mode.
+
+| Layout | Instrument design | Preview |
+| --- | --- | --- |
+| Ford Normal | Two round instruments with a central information page, gear in the tach and digital speed in the speedometer. | [Beta 3](Screens/Ford-Normal.png) |
+| Ford Sport | A sweeping tach across the left and top, round speedometer at right, gear and gauges below the arc. | [GT22S](Screens/Ford-Sport-GT22S.png) |
+| Ford Track | Horizontal RPM bar above large, separate speed and gear readouts. | [GT22S](Screens/Ford-Track-GT22S.png) |
+| Twin Cowl | Left tach with digital RPM and gear, center cards and a right speedometer with compact Road. | [Beta 3](Screens/Twin-Cowl.png) |
+| Twin Cowl Wide | Deeper illuminated sweeps around both dials, with the same center cards and traffic position. | [Beta 3](Screens/Twin-Cowl-Wide.png) |
+| Fox Body | Heritage round instruments with large speed digits, circular assistance view and a central drive-mode dial. | [Beta 3](Screens/Fox-Body.png) |
+| S650 Track | Wide racing tach across the top, speed and gear in the middle, compact Road and a separate gauge panel. | [R8](Screens/S650-Track-R8.png) |
+| Afterglow | Angled center panel for speed and gear, three instruments on the left and a rising RPM scale on the right. | [R8](Screens/Afterglow-R8.png) |
+| Red Sector | Round left tach, red accents, center speed with traffic below it and right-side gauges. | [R8](Screens/Red-Sector-R8.png) |
+| Ford GT | Rising dotted tachometer, prominent gear, speed and RPM, live readings and a dedicated four-position card area. | [Beta 3](Screens/Ford-GT.png) |
+
+GT22S and R8 previews are archived simulator frames that illustrate the layout. They predate this release's voltage change. Availability of individual features depends on the vehicle, its configuration and the data it supplies.
+
+### Drive modes and MyColor
+
+The demonstration cycles through **Normal, Sport, Sport+, Track, Drag Strip, Snow/Wet and MyMode**. The vehicle determines which choices are available.
+
+| Selector | Behavior |
+| --- | --- |
+| [Twin Cowl and Twin Cowl Wide](Screens/Cowl-Track.png) | A chrome pony gallops above sliding mode symbols. Each change restarts a 24-pose, 480 ms stride. |
+| [Fox Body](Screens/Fox-Track.png) | Symbols rotate through the center dial inside a MyColor Secondary ring. |
+| [Ford GT](Screens/GT-Track.png) | A rolling letter selector expands to show the focused mode. A rapid second input during opening can produce a brief jump. |
+
+Both Cowls and Fox Body temporarily give the center page to the selector. Guidance stays above it and Road can shrink to a compact view. Closing the selector brings the selected page back. Other appearances retain their own Ford presentation.
+
+**MyColor** changes the primary sweep or glow and secondary trim where supported. Twin Cowl uses both colors, Fox retains its heritage dial artwork, and Ford GT uses Primary for the active tach outline, mode surround and pressure sweep. The white pointer, redline and warning colors remain independent.
+
+## Cards and steering-wheel controls
+
+In **Pony → Gauges → Configure MyGauges**, select up to three instruments. Open **Show Gauges** and use **Down** to move through the available cards. **Up** goes the other way. The nine layouts outside Ford GT share this group. Navigation can temporarily take priority.
+
+| Card | What it does |
+| --- | --- |
+| [Road](Videos/Cards/Road.mp4) | Combines the blue Mustang, lane status, following traffic, gap setting, blind spots, speed limit and turn guidance. |
+| [MyGauges](Videos/Cards/MyGauges.mp4) | Presents the selected instruments in Ford order. With no choices it shows the configuration path. |
+| [Steering Angle](Videos/Cards/Steering%20Angle.mp4) | Shows signed steering angle and the furthest movement on each side. Hold **OK** for two seconds to clear both peaks and keep the live reading. |
+| [Now Playing](Videos/Cards/Now%20Playing.mp4) | Shows the current source, track title and matching artist. The source and disc follow MyColor Secondary. |
+| [Shift Recap](Videos/Cards/Shift%20Recap.mp4) | Lists the four most recent gear changes, newest first, including RPM and the difference from the shift marker active at the time. |
+| [MyGauges Memory](Videos/Cards/MyGauges%20Memory.mp4) | Tracks Min, Now and Max for the selected instruments. Hold **OK** for two seconds to restart each range at its current valid sample. |
+| [Gauge Detail](Videos/Cards/Gauge%20Detail.mp4) | Shows up to five numeric readings, including the live voltage when configured. The list makes room for early guidance. |
+| [Accelerometer](Videos/Cards/Accelerometer.mp4) | Displays the factory G-force view where fitted. Its reset is independent of Steering Angle and Memory. |
+
+Releasing **OK** early or scrolling off the page cancels a reset. Memory waits for a valid reading if a sensor is unavailable. The recorder sees samples sent to the display and can miss brief peaks. Fast numerical updates use the existing 250 ms refresh path.
+
+**Instrument choices** include air/fuel ratio, axle oil temperature, cylinder-head temperature, engine oil pressure, engine oil temperature, inlet air temperature, transmission fluid temperature, combined vacuum/boost, vacuum and battery voltage. Equipment controls availability. Metric and imperial displays use the cluster's existing unit selection.
+
+**Other information pages** include [Trip 1](Videos/Cards/Trip%201.mp4), [Trip 2](Videos/Cards/Trip%202.mp4) and [Tire Pressure](Videos/Cards/Tire%20Pressure.mp4). The two trip computers keep independent consumption, distance and time statistics. Tire pressure uses four wheel readings. These pages keep their Ford controls and sit outside the Show Gauges cycle.
+
+### Ford GT
+
+![Ford GT with its dotted tach, large gear display, speed and gauge column](Screens/Ford-GT.png)
+
+**Down** cycles through **Vacuum → Boost → Blank → Road**. **Up** reverses the order. A GT starts on Vacuum and an EcoBoost starts on Boost. The choice survives switching layouts during the same display session.
+
+| Position | Behavior |
+| --- | --- |
+| [Vacuum](Videos/Cards/Vacuum.mp4) | Standalone vacuum gauge with compact traffic indications. |
+| [Boost](Videos/Cards/Boost.mp4) | Combined vacuum and positive pressure on a shared dial. The replay supplies synthetic pressure to demonstrate the full sweep. |
+| [Blank](Videos/Cards/Blank.mp4) | Clears the pressure instrument and keeps the compact traffic display when active. |
+| [Road](Videos/Cards/Ford%20GT%20Road.mp4) | Replaces the pressure dial with the larger assistance view. The compact copy disappears. |
+
+- The dotted tach has a MyColor outline, white marker and red dotted limit zone. The GT artwork starts red at 7,500 RPM and EcoBoost at 6,400 RPM. The configurable performance shift indicator stays separate. These are display markings.
+- Speed, gear and RPM share the face with the track title, outside temperature, cylinder-head temperature and three configured readings. The Pony menu keeps speed, units and the live gauge column visible.
+- The lower area carries fuel, coolant, odometer, distance to empty and, on automatics, PRNDS. Paddle prompts use the Ford animation. Frost, launch control and its RPM setting, steering, cruise and active exhaust follow the vehicle's status and equipment. The four exhaust rings distinguish Quiet, Normal, Sport and Track where active exhaust is fitted.
+
+### Assistance, navigation and media
+
+| Input | Display response |
+| --- | --- |
+| Lane assistance | Each side follows its own status. Gray indicates active tracking, green a locked lane, pulsing green a steering request and red a warning. |
+| Lead vehicle and adaptive cruise | Seven distance bands move and scale the lead car. The driver's selected interval uses one to four blue bars. These inputs can change independently. Regular cruise, set speed and cancellation retain their own indicators. |
+| Blind spots | The two sides operate independently. In the compact Ford GT view a detected vehicle is gray. An alert alternates amber and gray every 250 ms, with waves pointing outward from the Mustang. The compact view yields to BRAKE and full Road. |
+| Speed limit | A live camera reading places a single sign beside the road. The original Ford layouts also place it near the speedometer on other cards, adapting to lane indications and secondary speed. The camera value expires after 3.5 seconds without an update. Map data can supply a fallback where available. |
+| SYNC guidance | Early prompts leave space for the selected card. An imminent turn can temporarily take over the page and hold wheel navigation. The selected view resumes when the prompt clears. |
+| Media | The presenter matches title and artist from Bluetooth, USB or the matching Control Mirror pair, then checks the second SYNC text field. An early pair can wait up to 1.5 seconds for a matching title. Title changes and source changes clear stale matches. English and Hebrew titles are supported. |
+
+**Nothing Playing** means the audio source is off. **No track info** means there is an active source without a title. A title-only source cannot supply an artist. A paused song can retain its title. Live Android Auto metadata still needs a dedicated vehicle check.
+
+## Inside the instrument cluster
+
+The project targets the S550 digital IPC in the **2021 Mach 1 firmware family**. Ford describes the optional [12-inch LCD cluster](https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2018/mustang/18-mustang.pdf#page=2). The board details below come from the project firmware, boot output and lab traces. The exact board revision, fitted RAM, clock rates and memory part numbers in the two road-tested cars have not been measured.
+
+| Part | Role and evidence |
+| --- | --- |
+| Vehicle companion | The PowerPC-side firmware handles vehicle data. The QNX gateway exchanges framed messages with the companion over the i.MX6 ECSPI3 interface. The simulator injects synthetic vehicle, menu and sensor data into that path. |
+| Application processor | The QNX startup targets the NXP i.MX6Dual family with ARM Cortex-A9 cores. [NXP's automotive data sheet](https://www.nxp.com/docs/en/data-sheet/IMX6DQAEC.pdf) describes the processor family. The project's normal replay exposes a single core to the guest. |
+| Software | QNX runs the vehicle gateway, diagnostic and power services and the native display application. The Kanzi bundle identifies version 3.2.12 and supplies the scenes, instrument bindings, textures, fonts and animations. |
+| Graphics and panel | The application renders through the Vivante graphics stack. The lab models a GC2000-class engine. QNX Screen, WFD and the i.MX6 image processing unit handle presentation to the 1920 × 720 panel. The bezel restricts usable space at the top and both edges. |
+| RAM | The standard lab guest has **512 MiB**. Its Vivante driver maps an **80 MiB** graphics pool. Both figures describe the test configuration. The graphics pool should not be added to the RAM total. |
+
+### Why responsiveness took work
+
+The Cortex-A9 has little spare CPU time when the cluster redraws several instruments, reshapes moving text, changes pages and processes new vehicle data together. A burst of work can skip visible intermediate readings or delay health reports. In early experiments, repeated missed reports triggered watchdog resets.
+
+The display also has a tight memory budget. A single 32-bit 1920 × 720 surface takes **5.27 MiB**. Three such surfaces use **15.82 MiB** before decoded art, glyph caches, temporary transition images, scene objects and other processes. Earlier warm-start experiments sometimes left only **14–15 MiB** free in the 512 MiB guest. Those historical observations do not establish the cause of every reset.
+
+An earlier GT19C replay illustrates the cost of drawing more information. With guidance off, Ford GT Blank averaged **54.1 draws and 10.13 ms of display CPU** per update. Ford GT Road averaged **64.1 draws and 10.30 ms**. These measurements describe that emulator comparison. The [Beta 3 replay table](Evidence/Replay%20timing.csv) records draw counts and host elapsed time for this release. Host time includes emulation overhead.
+
+The three Beta 3 acceleration runs used the same 166 presentations per layout. Fox Body averaged **58.64 draws** per presentation, Twin Cowl Wide **66.36** and Ford GT **66.77**. A draw count measures the amount of rendering submitted. It cannot establish the percentage of CPU time used in a car.
+
+The project reached the GT22T road-test milestone by reducing repeated work. Static trim is combined into existing art, animations reuse poses, active pages share instruments, and the display publishes the latest samples on its UI thread. The compact and full Road views take turns. The voltage update adds **32 bytes** to the unpacked display application and **8,368 bytes** to the scene, reuses an existing signal slot and adds no timer or new resource IDs.
+
+## Firmware and verification
+
+**Two files changed from GT22T.** Keep the JD application and KD graphics together. The similarly named `14C026-KD` file is unchanged. The release name is external and the original Ford part identifiers remain in place.
+
+| Firmware | Change from GT22T |
+| --- | --- |
+| [MR3T-14C088-JD.VBF](Firmware/MR3T-14C088-JD.VBF) | Display application. One of 59 blocks changed at `0x30000000`. |
+| [MR3T-14C088-KD.VBF](Firmware/MR3T-14C088-KD.VBF) | Graphics and voltage text bindings. One of 85 blocks changed at `0x30000000`. |
+| [JR3T-14C025-JA.vbf](Firmware/JR3T-14C025-JA.vbf) | Identical to GT22T. |
+| [MR3T-14C026-JF.VBF](Firmware/MR3T-14C026-JF.VBF) | Identical to GT22T. |
+| [MR3T-14C026-KD.VBF](Firmware/MR3T-14C026-KD.VBF) | Identical to GT22T. |
+
+[All five before-and-after hashes](GT22T%20to%20Beta%203.csv) · [SHA256SUMS](Firmware/SHA256SUMS) · [QNX session health](Evidence/Health.csv)
+
+The complete **Beta 3.zip** has SHA-256 `d2a2cf8a3b7fab872c96d2034e4557ba54caa80f1699a0524474d8527840475d`. Its five payloads match the individual VBFs. All 166 original block addresses and both changed QNX image checksums were verified. A clean rebuild from staged inputs reproduced the same ZIP.
+
+| Offline check | Result |
+| --- | --- |
+| Compiled voltage expressions | 8,024 checks across eight output paths, covering 999 valid values and four unavailable or clamped inputs per path. |
+| ARM application | 245 display checks across ten layouts and eight media checks passed. |
+| Display logic | 1,728 selector, 13,824 Road, 3,456 information-page and 147 blind-spot checks passed. |
+| Completed QNX replays | Five completed sessions, 267 checkpoints and 2,094 monitored panels. Each started once, with no resets, fatal errors, missing service reports or unexpected dimming in those sessions. |
+
+The completed sessions logged eight diagnostic status warnings, eight invalid thread-ID warnings and one glyph-cache recycle. Ford GT recorded four of each warning during guidance. Twin Cowl recorded four thread warnings during Gauge Detail and two diagnostic warnings with the turn prompt. Ford Normal recorded two diagnostic warnings during Trip 1 guidance. Fox Body and Twin Cowl Wide recorded none. The warning causes remain open.
+
+**Open test case.** Two additional Twin Cowl runs ended in guest watchdog resets when an early navigation prompt appeared over the accelerometer. The host graphics emulator stopped drawing. It rejected a 16 × 36 pixel fill per pipe on the first run. A repeat verified both fills, then encountered an unsupported render target. These runs leave that combination unresolved on hardware. The clip shows the accelerometer on its own. Gauge Detail and Road demonstrate navigation separately. The firmware and watchdog stayed unchanged. The health CSV lists completed replays only.
+
+The firmware is tied to this project's base images. Vehicle compatibility and hardware programming are outside these offline results. Before treating Beta 3 as road-tested, check the live voltage against diagnostic data, page changes, sleep and wake, and warning priority on matching hardware.

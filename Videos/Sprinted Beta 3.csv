@@ -1,0 +1,23 @@
+Start,Section,Title,Source,First pulse,Last pulse,Video frames
+00:00.000,Acceleration,Twin Cowl Wide,Beta3BWideChecksDriveGTB1,59,225,195
+00:06.500,Acceleration,Fox Body,Beta3BFoxChecksDriveGTB1,58,224,195
+00:13.000,Acceleration,Ford GT,Beta3BFordGTChecksDriveGTB1,59,225,195
+00:19.500,Drive modes,Twin Cowl Wide,Beta3BWideChecksDriveGTB1,244,417,202
+00:26.233,Drive modes,Fox Body,Beta3BFoxChecksDriveGTB1,243,416,202
+00:32.966,Drive modes,Ford GT,Beta3BFordGTChecksDriveGTB1,244,417,202
+00:39.700,Card tour,MyGauges,Beta3BSapphireChecksCardsGTB3,58,124,161
+00:45.066,Card tour,Steering Angle,Beta3BSapphireChecksCardsGTB3,124,202,185
+00:51.233,Card tour,Now Playing,Beta3BSapphireChecksCardsGTB3,202,260,145
+00:56.066,Card tour,Shift Recap,Beta3BSapphireChecksCardsGTB3,260,338,185
+01:02.233,Card tour,MyGauges Memory,Beta3BSapphireChecksCardsGTB3,338,409,171
+01:07.933,Card tour,Gauge Detail,Beta3BSapphireChecksCardsGTB3,409,470,151
+01:12.966,Card tour,Accelerometer,Beta3BSapphireChecksCardsGTB3,470,502,105
+01:16.466,Card tour,Road,Beta3BSapphireChecksCardsGTB3,502,582,189
+01:22.766,Card tour,Vacuum,Beta3BFordGTChecksDriveGTB1,417,447,120
+01:26.766,Card tour,Ford GT Road,Beta3BFordGTChecksDriveGTB1,447,497,129
+01:31.066,Card tour,Blank,Beta3BFordGTChecksDriveGTB1,513,535,105
+01:34.566,Card tour,Boost,Beta3BFordGTChecksDriveGTB1,535,615,189
+01:40.866,Card tour,Battery voltage,Beta3BNormalChecksDetailEcoB1,86,146,210
+01:47.866,Card tour,Trip 1,Beta3BNormalChecksDetailEcoB1,146,177,123
+01:51.966,Card tour,Trip 2,Beta3BNormalChecksDetailEcoB1,177,191,105
+01:55.466,Card tour,Tire Pressure,Beta3BNormalChecksDetailEcoB1,191,220,117
