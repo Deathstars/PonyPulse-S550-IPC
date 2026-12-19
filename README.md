@@ -2,7 +2,7 @@
 
 **Beta 3** brings live, one-decimal battery voltage to the Mustang digital instrument cluster. It keeps the ten layouts, steering-wheel cards and animated drive-mode selectors from GT22T.
 
-[Download Beta 3](https://github.com/Deathstars/Sprinted-S550-IPC/releases/tag/beta-3) · [Five firmware files](Firmware/) · [Watch the full demo](Videos/Sprinted%20Beta%203.mp4) · [Card clips](Videos/Cards/) · [Checksums](Firmware/SHA256SUMS)
+[Download Beta 3](https://github.com/Deathstars/Sprinted-S550-IPC/releases/tag/beta-3) · [Five firmware files](Firmware/) · [Watch the full demo](Videos/Sprinted%20Beta%203.mp4) · [Card clips](Videos/Cards/) · [FORScan and speed signs](#speed-limit-signs-and-forscan) · [Cluster configuration](Cluster_Config.Md) · [Checksums](Firmware/SHA256SUMS)
 
 ![Twin Cowl Wide showing RPM, third gear, digital speed, three live gauges and the road inset](Screens/Twin-Cowl-Wide.png)
 
@@ -112,11 +112,48 @@ Releasing **OK** early or scrolling off the page cancels a reset. Memory waits f
 | Lane assistance | Each side follows its own status. Gray indicates active tracking, green a locked lane, pulsing green a steering request and red a warning. |
 | Lead vehicle and adaptive cruise | Seven distance bands move and scale the lead car. The driver's selected interval uses one to four blue bars. These inputs can change independently. Regular cruise, set speed and cancellation retain their own indicators. |
 | Blind spots | The two sides operate independently. In the compact Ford GT view a detected vehicle is gray. An alert alternates amber and gray every 250 ms, with waves pointing outward from the Mustang. The compact view yields to BRAKE and full Road. |
-| Speed limit | A live camera reading places a single sign beside the road. The original Ford layouts also place it near the speedometer on other cards, adapting to lane indications and secondary speed. The camera value expires after 3.5 seconds without an update. Map data can supply a fallback where available. |
+| Speed limit | A single live camera sign follows the Road card. See [placement and camera settings](#speed-limit-signs-and-forscan) below. |
 | SYNC guidance | Early prompts leave space for the selected card. An imminent turn can temporarily take over the page and hold wheel navigation. The selected view resumes when the prompt clears. |
 | Media | The presenter matches title and artist from Bluetooth, USB or the matching Control Mirror pair, then checks the second SYNC text field. An early pair can wait up to 1.5 seconds for a matching title. Title changes and source changes clear stale matches. English and Hebrew titles are supported. |
 
 **Nothing Playing** means the audio source is off. **No track info** means there is an active source without a title. A title-only source cannot supply an artist. A paused song can retain its title. Live Android Auto metadata still needs a dedicated vehicle check.
+
+## Speed-limit signs and FORScan
+
+The forward camera module (**IPMA**, address `706`) recognizes signs. The instrument cluster (**IPC**, address `720`) displays the reported limit and its unit. Changing the speedometer unit alone does not enable sign recognition.
+
+![A single 90 km/h speed-limit sign on the right shoulder of the Twin Cowl Road card](Screens/Speed-Limit.png)
+
+**Where to look.** Road puts one sign to the right of the blue Mustang. Compact views use a smaller sign. The original Ford Normal, Sport and Track views place a current camera limit near the speedometer on other cards, adapting to lane indications and secondary speed. The sign carries its own km/h or mph label. It clears when withdrawn or after 3.5 seconds without a fresh report. Native map fallback still needs a hardware check. Follow posted signs. A camera can miss or misread a sign, as [Ford explains in its recognition guidance](https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2025_MustangS650_OM_ENG_version1.pdf#page=250).
+
+### IPMA settings for camera recognition
+
+The project's 2 December 2026 road-test notes document a US-market **2021 Mustang GT operating in Israel**. The owner confirmed ordinary camera-only speed limits with the earlier corrected R16 cluster and the settings below. The camera reported `F1F1 = 03`. It already supported European circular signs. The car kept its US SYNC 3 maps, camera firmware and original IPC region, menu and chime configuration.
+
+Use **FORScan → IPMA Module configuration (AS BUILT format)** to read the camera configuration. Store a backup before editing. This is a record of one vehicle's complete rows, including checksums. Match the camera, original fields and region to the vehicle before applying any change. Do not copy the entire rows across vehicles. Verify the saved rows by reading them back.
+
+| IPMA row | Original GT | Working GT | Effect |
+| --- | --- | --- | --- |
+| `706-01-01` | `0906 99C9 A929` | **`0906 99D3 A933`** | Selects camera-only operation and enables speed-limit information (SLIF). |
+| `706-01-02` | `2075 5535 6493` | **`1015 5535 6423`** | Selects Europe and Rest of World for the imported GT's use in Israel. Region and country are separate fields. |
+| `706-02-03` | `0000 0800 001A` | `0000 0800 001A` | Unchanged. No extra vehicle or personal-profile setting was required in that test. |
+
+The intermediate `0906 99D1 A931` selected camera-only mode while leaving recognition disabled. The final `D3` selection enabled ordinary speed-limit reporting. The separate `D2` overtaking experiment and wrong-way settings have no confirmed road result in this configuration. The table makes no compatibility claim for other markets, cameras or the 2018 EcoBoost.
+
+### IPC settings for transmission and primary speed units
+
+**These settings were traced directly inside the Beta 3 firmware.** The JF companion reads the As-Built values and sends the resulting settings to the JD display application. The [full Cluster_Config.Md reference](Cluster_Config.Md) records the lookup entries, diagnostic blocks, internal messages and display variables.
+
+Open **FORScan → IPC Module configuration (AS BUILT format)** and save the original data. Count data bytes from the left, starting at one. Bit zero is the least significant bit. Change only the indicated bit, preserve the other fields, and validate the row checksum and readback. The last byte of each row is its checksum.
+
+| IPC row | Data byte and mask | Bit clear | Bit set | Example data byte |
+| --- | --- | --- | --- | --- |
+| `720-03-02` | First byte, bit 1, `0x02` | Automatic | Manual | `D8` for automatic or `DA` for manual |
+| `720-04-02` | Third byte, bit 7, `0x80` | MPH | km/h | `12` for MPH or `92` for km/h |
+
+The transmission field tells the cluster which gearbox is installed. It does not change the physical transmission or its programming. The unit field selects the factory speedometer calibration and primary digital speed unit. The secondary readout uses the opposite unit. The full-scale range has a separate setting.
+
+The saved manual GT rows were `DA18 001E` and `5553 9267`. Both checksums validate. The automatic and MPH alternatives come from code inspection. No settings were written as part of this review.
 
 ## Inside the instrument cluster
 
