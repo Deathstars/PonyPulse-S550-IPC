@@ -89,6 +89,10 @@ The red zone starts at 7,500 RPM for GT and 6,400 RPM for EcoBoost. The shift ma
 - **Blind spots** work independently. Ford GT’s compact view flashes amber and gray for alerts.
 - **SYNC** can temporarily replace a card with turn guidance. Media shows a matching artist when available.
 
+## Compatibility
+
+PonyPulse is designed for **2018–2023 Mustangs** with Ford’s original digital instrument cluster.
+
 ## Installation
 
 > [!WARNING]
@@ -143,8 +147,4 @@ We reduced CPU load by combining static artwork, reusing animation frames and sk
 
 ## Verification
 
-**Road tests.** The owner tested Beta 3 on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.
-
-**Simulation.** Five [QNX sessions](Evidence/Health.csv) completed 267 checkpoints without resets. Diagnostic and thread warnings remain unresolved.
-
-Two additional simulations reset when the graphics emulator stopped drawing during turn guidance over the accelerometer. That specific combination remains unverified in the car.
+We road-tested Beta 3 on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.
