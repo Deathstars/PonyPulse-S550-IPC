@@ -8,6 +8,8 @@ PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
 ![Twin Cowl Road card with a lead car, four following-distance bars and cars in both blind spots](Screens/Speed-Limit.png)
 
+![Twin Cowl Steering Angle card showing −60° with peaks of −94° and +118°](Screens/Twin-Cowl-Steering-Angle.png)
+
 ## Features
 
 - Ten layouts with MyColor, animated drive modes and live gauges.
@@ -109,7 +111,13 @@ The 2021 Mach 1 firmware targets a [12-inch LCD](https://media.ford.com/content/
 
 The emulator uses one Cortex-A9 core and **512 MiB RAM**, including an 80 MiB graphics pool. Vehicle RAM and clock speeds remain unmeasured.
 
-Simultaneous redraws and transitions can overload the CPU and delay watchdog reports. PonyPulse reuses artwork and animation frames and updates live instruments on the UI thread. [Replay measurements](Evidence/Replay%20timing.csv)
+## Performance
+
+We tested different combinations of analog dials, digital readouts and graphics. With more than a few live gauges updating at once, animations became choppy and the cluster lagged badly.
+
+We reduced CPU load by combining static artwork, reusing animation frames and skipping updates for unchanged readings. When several samples arrive between frames, the gauges show the latest value. This keeps all ten layouts responsive while preserving the gauges, live data and animations.
+
+[QNX replay measurements](Evidence/Replay%20timing.csv)
 
 ## Firmware and verification
 
