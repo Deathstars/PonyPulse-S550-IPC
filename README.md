@@ -4,7 +4,7 @@ PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
 [Download Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC/releases/tag/beta-3) · [Installation](#installation) · [Watch the demo](Videos/Sprinted%20Beta%203.mp4) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS) · [Reddit discussion](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
 
-![Twin Cowl Wide with three gauges and compact Road](Screens/Twin-Cowl-Wide.png)
+![Ford GT](Screens/Ford-GT.png)
 
 ![Twin Cowl Road card with a lead car, four following-distance bars and cars in both blind spots](Screens/Speed-Limit.png)
 
