@@ -1,4 +1,4 @@
-# PonyPulse
+# PonyPulse - Beta 3
 
 PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
@@ -16,7 +16,7 @@ PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 - Steering-wheel cards for vehicle data, shift history, navigation and media.
 - Camera speed limits, lane guidance, blind-spot alerts and adaptive cruise displays.
 
-**QNX demos** use simulated inputs. [Acceleration and drive modes](Videos/Acceleration%20and%20drive%20modes.mp4) · [Card tour](Videos/Card%20tour.mp4) · [16 individual clips](Videos/Cards/) · [Chapter times](Videos/Sprinted%20Beta%203.csv)
+**QNX demos** use simulated inputs. [Acceleration and drive modes](Videos/Acceleration%20and%20drive%20modes.mp4) · [Card tour](Videos/Card%20tour.mp4) · [Chapter times](Videos/Sprinted%20Beta%203.csv)
 
 ### Choosing a layout
 
@@ -55,30 +55,30 @@ Select up to three gauges in **Pony → Gauges → Configure MyGauges**. Open **
 
 | Card | Display |
 | --- | --- |
-| [Road](Videos/Cards/Road.mp4) | Lanes, lead vehicle, cruise gap, blind spots and turns |
-| [MyGauges](Videos/Cards/MyGauges.mp4) | Up to three selected instruments |
-| [Steering Angle](Videos/Cards/Steering%20Angle.mp4) | Live angle and left/right peaks |
-| [Now Playing](Videos/Cards/Now%20Playing.mp4) | Source, title and artist, including Hebrew text |
-| [Shift Recap](Videos/Cards/Shift%20Recap.mp4) | Last four shifts, RPM and difference from the shift marker |
-| [MyGauges Memory](Videos/Cards/MyGauges%20Memory.mp4) | Minimum, current and maximum readings |
-| [Gauge Detail](Videos/Cards/Gauge%20Detail.mp4) | Up to five numeric readings |
-| [Accelerometer](Videos/Cards/Accelerometer.mp4) | G-force with independent reset, where fitted |
+| Road | Lanes, lead vehicle, cruise gap, blind spots and turns |
+| MyGauges | Up to three selected instruments |
+| Steering Angle | Live angle and left/right peaks |
+| Now Playing | Source, title and artist, including Hebrew text |
+| Shift Recap | Last four shifts, RPM and difference from the shift marker |
+| MyGauges Memory | Minimum, current and maximum readings |
+| Gauge Detail | Up to five numeric readings |
+| Accelerometer | G-force with independent reset, where fitted |
 
 Hold **OK for two seconds** on Steering Angle or Memory to reset that card’s peaks. Brief peaks between samples can be missed.
 
 Gauge choices include air/fuel ratio, axle oil temperature, cylinder-head temperature, engine oil pressure and temperature, inlet air temperature, transmission fluid temperature, vacuum/boost, vacuum and voltage.
 
-[Trip 1](Videos/Cards/Trip%201.mp4), [Trip 2](Videos/Cards/Trip%202.mp4) and [Tire Pressure](Videos/Cards/Tire%20Pressure.mp4) use the separate Trip/Fuel menu.
+Trip 1, Trip 2 and Tire Pressure use the separate Trip/Fuel menu.
 
 ### Battery voltage
 
-The filtered reading displays one decimal without rounding up. **12.59 V** appears as **12.5 V** and **13 V** as **13.0 V**. Invalid readings clear until the signal returns. [Demo](Videos/Cards/Battery%20voltage.mp4)
+The filtered reading displays one decimal without rounding up. **12.59 V** appears as **12.5 V** and **13 V** as **13.0 V**. Invalid readings clear until the signal returns.
 
 ### Ford GT
 
 ![Ford GT with dotted tach and gear display](Screens/Ford-GT.png)
 
-**Down** cycles through [Vacuum](Videos/Cards/Vacuum.mp4) → [Boost](Videos/Cards/Boost.mp4) → [Blank](Videos/Cards/Blank.mp4) → [Road](Videos/Cards/Ford%20GT%20Road.mp4). **Up** reverses the order. GT starts on Vacuum and EcoBoost on Boost.
+**Down** cycles through Vacuum → Boost → Blank → Road. **Up** reverses the order. GT starts on Vacuum and EcoBoost on Boost.
 
 The red zone starts at 7,500 RPM for GT and 6,400 RPM for EcoBoost. The shift marker is separate. PRNDS, paddles, launch control and active exhaust appear where equipped.
 
