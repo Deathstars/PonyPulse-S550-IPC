@@ -16,8 +16,6 @@ The owner drove **GT22T** in a **2021 Mustang GT with a manual transmission** an
 
 The **1 min 59 s** combined video has 22 chapters. The first six cover acceleration and drive modes. The remaining 16 are also available as individual clips.
 
-The videos were recorded under the project's original name, **Sprinted**. They show the same Beta 3 firmware released here as PonyPulse.
-
 | Video | What to look for |
 | --- | --- |
 | [Complete demonstration](Videos/Sprinted%20Beta%203.mp4) · [Chapter times](Videos/Sprinted%20Beta%203.csv) | Acceleration, then the mode selectors, then the cards. Use the chapter list in a compatible player to jump to any view. |
@@ -42,18 +40,18 @@ Open **Pony → Cluster Appearance**. Highlight a row and press **OK** to apply 
 
 | Layout | Instrument design | Preview |
 | --- | --- | --- |
-| Ford Normal | Two round instruments with a central information page, gear in the tach and digital speed in the speedometer. | [Beta 3](Screens/Ford-Normal.png) |
-| Ford Sport | A sweeping tach across the left and top, round speedometer at right, gear and gauges below the arc. | [GT22S](Screens/Ford-Sport-GT22S.png) |
-| Ford Track | Horizontal RPM bar above large, separate speed and gear readouts. | [GT22S](Screens/Ford-Track-GT22S.png) |
-| Twin Cowl | Left tach with digital RPM and gear, center cards and a right speedometer with compact Road. | [Beta 3](Screens/Twin-Cowl.png) |
-| Twin Cowl Wide | Deeper illuminated sweeps around both dials, with the same center cards and traffic position. | [Beta 3](Screens/Twin-Cowl-Wide.png) |
-| Fox Body | Heritage round instruments with large speed digits, circular assistance view and a central drive-mode dial. | [Beta 3](Screens/Fox-Body.png) |
-| S650 Track | Wide racing tach across the top, speed and gear in the middle, compact Road and a separate gauge panel. | [R8](Screens/S650-Track-R8.png) |
-| Afterglow | Angled center panel for speed and gear, three instruments on the left and a rising RPM scale on the right. | [R8](Screens/Afterglow-R8.png) |
-| Red Sector | Round left tach, red accents, center speed with traffic below it and right-side gauges. | [R8](Screens/Red-Sector-R8.png) |
-| Ford GT | Rising dotted tachometer, prominent gear, speed and RPM, live readings and a dedicated four-position card area. | [Beta 3](Screens/Ford-GT.png) |
+| Ford Normal | Two round instruments with a central information page, gear in the tach and digital speed in the speedometer. | [View](Screens/Ford-Normal.png) |
+| Ford Sport | A sweeping tach across the left and top, round speedometer at right, gear and gauges below the arc. | [View](Screens/Ford-Sport.png) |
+| Ford Track | Horizontal RPM bar above large, separate speed and gear readouts. | [View](Screens/Ford-Track.png) |
+| Twin Cowl | Left tach with digital RPM and gear, center cards and a right speedometer with compact Road. | [View](Screens/Twin-Cowl.png) |
+| Twin Cowl Wide | Deeper illuminated sweeps around both dials, with the same center cards and traffic position. | [View](Screens/Twin-Cowl-Wide.png) |
+| Fox Body | Heritage round instruments with large speed digits, circular assistance view and a central drive-mode dial. | [View](Screens/Fox-Body.png) |
+| S650 Track | Wide racing tach across the top, speed and gear in the middle, compact Road and a separate gauge panel. | [View](Screens/S650-Track.png) |
+| Afterglow | Angled center panel for speed and gear, three instruments on the left and a rising RPM scale on the right. | [View](Screens/Afterglow.png) |
+| Red Sector | Round left tach, red accents, center speed with traffic below it and right-side gauges. | [View](Screens/Red-Sector.png) |
+| Ford GT | Rising dotted tachometer, prominent gear, speed and RPM, live readings and a dedicated four-position card area. | [View](Screens/Ford-GT.png) |
 
-GT22S and R8 previews are archived simulator frames that illustrate the layout. They predate this release's voltage change. Availability of individual features depends on the vehicle, its configuration and the data it supplies.
+These simulator previews illustrate the layouts. Available features depend on the vehicle, its configuration and the data it supplies.
 
 ### Drive modes and MyColor
 
@@ -130,14 +128,14 @@ The forward camera module (**IPMA**, address `706`) recognizes signs. The instru
 
 ### IPMA settings for camera recognition
 
-The project's 2 December 2026 road-test notes document a US-market **2021 Mustang GT operating in Israel**. The owner confirmed ordinary camera-only speed limits with the earlier corrected R16 cluster and the settings below. The camera reported `F1F1 = 03`. It already supported European circular signs. The car kept its US SYNC 3 maps, camera firmware and original IPC region, menu and chime configuration.
+The owner confirmed camera-only speed-limit recognition on a US-market **2021 Mustang GT** with the IPMA region set to **Europe**. The 2 December 2026 road test used the corrected R16 cluster and the settings below. The camera reported `F1F1 = 03` and already supported European circular signs. The car kept its US SYNC 3 maps, camera firmware and original IPC region, menu and chime configuration.
 
 Use **FORScan → IPMA Module configuration (AS BUILT format)** to read the camera configuration. Store a backup before editing. This is a record of one vehicle's complete rows, including checksums. Match the camera, original fields and region to the vehicle before applying any change. Do not copy the entire rows across vehicles. Verify the saved rows by reading them back.
 
 | IPMA row | Original GT | Working GT | Effect |
 | --- | --- | --- | --- |
 | `706-01-01` | `0906 99C9 A929` | **`0906 99D3 A933`** | Selects camera-only operation and enables speed-limit information (SLIF). |
-| `706-01-02` | `2075 5535 6493` | **`1015 5535 6423`** | Selects Europe and Rest of World for the imported GT's use in Israel. Region and country are separate fields. |
+| `706-01-02` | `2075 5535 6493` | **`1015 5535 6423`** | Sets the IPMA region to **Europe** and the country field to **Rest of World**. |
 | `706-02-03` | `0000 0800 001A` | `0000 0800 001A` | Unchanged. No extra vehicle or personal-profile setting was required in that test. |
 
 The intermediate `0906 99D1 A931` selected camera-only mode while leaving recognition disabled. The final `D3` selection enabled ordinary speed-limit reporting. The separate `D2` overtaking experiment and wrong-way settings have no confirmed road result in this configuration. The table makes no compatibility claim for other markets, cameras or the 2018 EcoBoost.
