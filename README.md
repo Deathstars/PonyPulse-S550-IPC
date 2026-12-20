@@ -2,7 +2,7 @@
 
 PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
-[Download Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC/releases/tag/beta-3) · [Watch the demo](Videos/Sprinted%20Beta%203.mp4) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS)
+[Download Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC/releases/tag/beta-3) · [Installation](#installation) · [Watch the demo](Videos/Sprinted%20Beta%203.mp4) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS)
 
 ![Twin Cowl Wide with three gauges and compact Road](Screens/Twin-Cowl-Wide.png)
 
@@ -40,6 +40,14 @@ Open **Pony → Cluster Appearance**, select a layout and press **OK**.
 Available modes depend on the car. The demo shows Normal, Sport, Sport+, Track, Drag Strip, Snow/Wet and MyMode.
 
 [Both Cowls](Screens/Cowl-Track.png) show a galloping pony. [Fox Body](Screens/Fox-Track.png) uses a center dial. [Ford GT](Screens/GT-Track.png) scrolls through mode initials. MyColor adjusts sweeps and trim while warning colors stay fixed.
+
+### Active exhaust
+
+On equipped cars, the Twin Cowl header shows **green for Quiet**, **white for Normal**, **amber for Sport** and **red for Track**. The Road card highlights only Quiet (green) and Track (red) on the car’s exhaust tips.
+
+| Twin Cowl header · Quiet | Road card · Quiet |
+| :---: | :---: |
+| ![Four green exhaust rings in the Twin Cowl header](Screens/Exhaust-Header.png) | ![Four green exhaust tips below the Mustang’s rear bumper](Screens/Exhaust-Tips.png) |
 
 ### Cards and steering-wheel controls
 
@@ -81,6 +89,22 @@ The red zone starts at 7,500 RPM for GT and 6,400 RPM for EcoBoost. The shift ma
 - **Blind spots** work independently. Ford GT’s compact view flashes amber and gray for alerts.
 - **SYNC** can temporarily replace a card with turn guidance. Media shows a matching artist when available.
 
+## Installation
+
+> [!WARNING]
+> **Flashing and using this firmware is at your own risk.** Do not proceed if you are unsure how to flash the instrument cluster. The author accepts no responsibility for damage or loss resulting from installation or use.
+
+To flash the cluster, use one of the two setups we tested. Other tools may work, but we haven’t tested them.
+
+| Software | Adapter |
+| --- | --- |
+| FORScan 2.4 beta | vLinker FS |
+| UCDS | UCDS V5 |
+
+Compatibility depends on your original firmware. Keep the [JD application](Firmware/MR3T-14C088-JD.VBF) and [KD graphics](Firmware/MR3T-14C088-KD.VBF) together.
+
+[Five firmware files](Firmware/) · [SHA-256 checksums](Firmware/SHA256SUMS)
+
 ## Speed-limit signs and FORScan
 
 **Traffic Sign Recognition (TSR)** for speed limits is confirmed on **2021–2023 Mustangs**. It remains unverified on **2018–2020 models**.
@@ -119,11 +143,7 @@ We reduced CPU load by combining static artwork, reusing animation frames and sk
 
 [QNX replay measurements](Evidence/Replay%20timing.csv)
 
-## Firmware and verification
-
-[Five firmware files](Firmware/) · [SHA-256 checksums](Firmware/SHA256SUMS) · [Internal build comparison](GT22T%20to%20Beta%203.csv)
-
-Keep the [JD application](Firmware/MR3T-14C088-JD.VBF) and [KD graphics](Firmware/MR3T-14C088-KD.VBF) together. Compatibility depends on the original firmware.
+## Verification
 
 **Road tests.** The owner tested Beta 3 on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.
 
