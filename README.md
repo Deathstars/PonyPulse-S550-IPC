@@ -101,8 +101,6 @@ To flash the cluster, use one of the two setups we tested. Other tools may work,
 | FORScan 2.4 beta | vLinker FS |
 | UCDS | UCDS V5 |
 
-Compatibility depends on your original firmware. Keep the [JD application](Firmware/MR3T-14C088-JD.VBF) and [KD graphics](Firmware/MR3T-14C088-KD.VBF) together.
-
 [Five firmware files](Firmware/) · [SHA-256 checksums](Firmware/SHA256SUMS)
 
 ## Speed-limit signs and FORScan
