@@ -70,6 +70,12 @@ Gauge choices include air/fuel ratio, axle oil temperature, cylinder-head temper
 
 Trip 1, Trip 2 and Tire Pressure use the separate Trip/Fuel menu.
 
+### Live gauge values
+
+PonyPulse adds live readings above the temperature and battery voltage dials on Ford’s original **MyGauges** page.
+
+![Ford MyGauges close-up showing 35 °C above the inlet air temperature dial and 12.5 V above the battery voltage dial](Screens/Ford-MyGauges.png)
+
 ### Battery voltage
 
 The filtered reading displays one decimal without rounding up. **12.59 V** appears as **12.5 V** and **13 V** as **13.0 V**. Invalid readings clear until the signal returns.
