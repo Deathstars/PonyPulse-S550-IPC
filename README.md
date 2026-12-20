@@ -133,7 +133,7 @@ The [firmware-derived FORScan guide](Cluster_Config.Md) covers transmission (`72
 
 ## Inside the instrument cluster
 
-The 2021 Mach 1 firmware targets a [12-inch LCD](https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2018/mustang/18-mustang.pdf#page=2) at 1920 × 720. A PowerPC companion sends vehicle data over SPI to an [NXP i.MX6Dual](https://www.nxp.com/docs/en/data-sheet/IMX6DQAEC.pdf) running QNX, Kanzi 3.2.12 and Vivante graphics.
+The 2021 Mach 1 firmware targets a 12-inch LCD at 1920 × 720. A PowerPC companion sends vehicle data over SPI to an [NXP i.MX6Dual](https://www.nxp.com/docs/en/data-sheet/IMX6DQAEC.pdf) running QNX, Kanzi 3.2.12 and Vivante graphics.
 
 The emulator uses one Cortex-A9 core and **512 MiB RAM**, including an 80 MiB graphics pool. Vehicle RAM and clock speeds remain unmeasured.
 
