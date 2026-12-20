@@ -10,6 +10,14 @@ PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
 ![Fox Body Steering Angle card showing −60° with peaks of −94° and +118°](Screens/Fox-Body-Steering-Angle.png)
 
+## Custom firmware requests
+
+We’ve spent many hours reverse engineering Ford’s cluster firmware, developing PonyPulse and testing it on the road.
+
+For a **nominal fee**, we can build custom firmware with a layout of your choice. We can also feature your own Mustang in the startup animation and on the Road card.
+
+Have something else in mind? [Share your idea on GitHub](https://github.com/Deathstars/PonyPulse-S550-IPC/issues/new).
+
 ## Features
 
 - Ten layouts with MyColor, animated drive modes and live gauges.
