@@ -16,7 +16,7 @@ We’ve spent many hours reverse engineering Ford’s cluster firmware, developi
 
 For a **nominal fee**, we can build custom firmware with a layout of your choice. We can also feature your own Mustang in the startup animation and on the Road card.
 
-Have something else in mind? [Share your idea on GitHub](https://github.com/Deathstars/PonyPulse-S550-IPC/issues/new).
+Have something else in mind? [Share your idea on GitHub](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/issues/new).
 
 ## Features
 
