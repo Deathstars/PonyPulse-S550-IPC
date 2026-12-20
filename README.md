@@ -20,6 +20,7 @@ Have something else in mind? [Share your idea on GitHub](https://github.com/Deat
 
 ## Features
 
+- All original Ford layouts and drive modes remain unchanged. You can use them as usual.
 - Ten layouts with MyColor, animated drive modes and live gauges.
 - Steering-wheel cards for vehicle data, shift history, navigation and media.
 - Camera speed limits, lane guidance, blind-spot alerts and adaptive cruise displays.
