@@ -6,6 +6,8 @@ PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
 ![Twin Cowl Wide with three gauges and compact Road](Screens/Twin-Cowl-Wide.png)
 
+![Twin Cowl Road card with a lead car, four following-distance bars and cars in both blind spots](Screens/Speed-Limit.png)
+
 ## Features
 
 - Ten layouts with MyColor, animated drive modes and live gauges.
@@ -60,7 +62,7 @@ Gauge choices include air/fuel ratio, axle oil temperature, cylinder-head temper
 
 ### Battery voltage
 
-The filtered reading displays one decimal without rounding up. **12.59 V** appears as **12.5 V** and **13 V** as **13.0 V**. Invalid readings clear until the signal returns. [Demo](Videos/Cards/Battery%20voltage.mp4) · [Test values](Evidence/Voltage.csv)
+The filtered reading displays one decimal without rounding up. **12.59 V** appears as **12.5 V** and **13 V** as **13.0 V**. Invalid readings clear until the signal returns. [Demo](Videos/Cards/Battery%20voltage.mp4)
 
 ### Ford GT
 
@@ -78,6 +80,8 @@ The red zone starts at 7,500 RPM for GT and 6,400 RPM for EcoBoost. The shift ma
 - **SYNC** can temporarily replace a card with turn guidance. Media shows a matching artist when available.
 
 ## Speed-limit signs and FORScan
+
+**Traffic Sign Recognition (TSR)** for speed limits is confirmed on **2021–2023 Mustangs**. It remains unverified on **2018–2020 models**.
 
 The camera module (**IPMA**) reports the limit and its unit. A [single sign](Screens/Speed-Limit.png) appears beside Road or near the speedometer on other Ford cards. It clears after 3.5 seconds without updates. [Cameras can misread signs](https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2025_MustangS650_OM_ENG_version1.pdf#page=250). Follow posted limits.
 
@@ -113,8 +117,8 @@ Simultaneous redraws and transitions can overload the CPU and delay watchdog rep
 
 Keep the [JD application](Firmware/MR3T-14C088-JD.VBF) and [KD graphics](Firmware/MR3T-14C088-KD.VBF) together. Compatibility depends on the original firmware.
 
-**Road tests.** The owner reported stable, responsive operation on internal build GT22T in a 2021 manual GT and a 2018 automatic EcoBoost.
+**Road tests.** The owner tested Beta 3 on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.
 
-**Beta 3 has only been tested offline.** Five [QNX sessions](Evidence/Health.csv) completed 267 checkpoints without resets. Diagnostic and thread warnings remain unresolved.
+**Simulation.** Five [QNX sessions](Evidence/Health.csv) completed 267 checkpoints without resets. Diagnostic and thread warnings remain unresolved.
 
-Two additional simulations reset when the graphics emulator stopped drawing during turn guidance over the accelerometer. That combination and live voltage accuracy still need vehicle checks.
+Two additional simulations reset when the graphics emulator stopped drawing during turn guidance over the accelerometer. That specific combination remains unverified in the car.
