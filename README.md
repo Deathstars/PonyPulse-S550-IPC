@@ -8,7 +8,7 @@ PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
 ![Twin Cowl Road card with a lead car, four following-distance bars and cars in both blind spots](Screens/Speed-Limit.png)
 
-![Twin Cowl Steering Angle card showing −60° with peaks of −94° and +118°](Screens/Twin-Cowl-Steering-Angle.png)
+![Fox Body Steering Angle card showing −60° with peaks of −94° and +118°](Screens/Fox-Body-Steering-Angle.png)
 
 ## Features
 
