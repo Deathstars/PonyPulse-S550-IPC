@@ -1,6 +1,6 @@
 # FORScan · Transmission and speed units
 
-These IPC settings come from the [JF](Firmware/MR3T-14C026-JF.VBF) and [JD](Firmware/MR3T-14C088-JD.VBF) firmware in PonyPulse Beta 3. For speed-limit signs, see [IPMA settings](README.md#speed-limit-signs-and-forscan).
+These IPC settings come from the [JF](Firmware/MR3T-14C026-JF.VBF) and [JD](Firmware/MR3T-14C088-JD.VBF) firmware in PonyPulse. For speed-limit signs, see [IPMA settings](README.md#speed-limit-signs-and-forscan).
 
 ## As-Built settings
 
