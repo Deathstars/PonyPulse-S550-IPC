@@ -115,7 +115,7 @@ The camera module (**IPMA**) reports the limit and its unit. A [single sign](Scr
 
 ### IPMA settings for camera recognition
 
-The owner confirmed camera-only recognition on a US-market 2021 GT with the **Europe** region, camera `F1F1 = 03` and the corrected R16 test build.
+The owner confirmed camera-only recognition on a US-market 2021 GT with the region set to **Europe** and camera `F1F1 = 03`.
 
 **FORScan → IPMA Module configuration (AS BUILT format)**. Back up the original data. These rows include checksums and apply to the tested GT only. Preserve other fields and verify readback.
 
@@ -134,8 +134,6 @@ The [firmware-derived FORScan guide](Cluster_Config.Md) covers transmission (`72
 ## Inside the instrument cluster
 
 The 2021 Mach 1 firmware targets a 12-inch LCD at 1920 × 720. A PowerPC companion sends vehicle data over SPI to an [NXP i.MX6Dual](https://www.nxp.com/docs/en/data-sheet/IMX6DQAEC.pdf) running QNX, Kanzi 3.2.12 and Vivante graphics.
-
-The emulator uses one Cortex-A9 core and **512 MiB RAM**, including an 80 MiB graphics pool. Vehicle RAM and clock speeds remain unmeasured.
 
 ## Performance
 
