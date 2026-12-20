@@ -1,20 +1,23 @@
 # PonyPulse · Mustang S550 digital instrument cluster
 
-**PonyPulse** brings ten layouts, steering-wheel cards and animated drive-mode selectors to the Mustang S550 digital instrument cluster. **Beta 3** builds on GT22T with live battery voltage displayed to one decimal place.
+**PonyPulse** is custom firmware for the Mustang S550 digital instrument cluster. Choose a layout, select the gauges you want to see and switch between live readings, navigation and media from the steering wheel.
 
 [Download Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC/releases/tag/beta-3) · [Five firmware files](Firmware/) · [Watch the full demo](Videos/Sprinted%20Beta%203.mp4) · [Card clips](Videos/Cards/) · [FORScan and speed signs](#speed-limit-signs-and-forscan) · [Cluster configuration](Cluster_Config.Md) · [Checksums](Firmware/SHA256SUMS)
 
 ![Twin Cowl Wide showing RPM, third gear, digital speed, three live gauges and the road inset](Screens/Twin-Cowl-Wide.png)
 
-### The road-test milestone
+## Features
 
-The owner drove **GT22T** in a **2021 Mustang GT with a manual transmission** and a **2018 Mustang EcoBoost with an automatic**. They reported a highly responsive, stable cluster and very good overall functionality in both cars. This is the project's road-tested baseline.
-
-**Beta 3 has been checked offline.** The new voltage display still needs an in-car comparison with a matching diagnostic reading. The footage below comes from the packaged cluster software running in QNX with simulated inputs. It contains no footage or telemetry from either road test.
+- **[Ten instrument layouts](#choosing-a-layout)** range from Ford’s original Normal, Sport and Track views to Twin Cowl Wide, Fox Body and Ford GT.
+- **[Drive modes and MyColor](#drive-modes-and-mycolor)** bring animated mode selectors, colored gauge sweeps and custom trim colors to supported layouts.
+- **[MyGauges and steering-wheel cards](#cards-and-steering-wheel-controls)** let you choose up to three live gauges, track minimum and maximum readings, check steering angle and review your last four shifts.
+- **[Road and navigation](#assistance-navigation-and-media)** show lane status, following distance, blind-spot alerts, [speed-limit signs](#speed-limit-signs-and-forscan) and turn directions when the vehicle supplies them.
+- **[Now Playing](Videos/Cards/Now%20Playing.mp4)** shows the audio source, song title and matching artist, with support for English and Hebrew titles.
+- **[Battery voltage](#battery-voltage)** shows live readings to one decimal place across the cluster, including the gauges, detail pages and MyGauges Memory.
 
 ## Watch the cluster
 
-The **1 min 59 s** combined video has 22 chapters. The first six cover acceleration and drive modes. The remaining 16 are also available as individual clips.
+The **1 min 59 s** video shows the cluster running in QNX with simulated vehicle inputs. The first six chapters cover acceleration and drive modes. The remaining 16 are also available as individual clips.
 
 | Video | What to look for |
 | --- | --- |
@@ -23,16 +26,6 @@ The **1 min 59 s** combined video has 22 chapters. The first six cover accelerat
 | [Card tour](Videos/Card%20tour.mp4) · [Individual clips](Videos/Cards/) | The standard gauge pages, the four Ford GT positions, battery signal loss and recovery, both trip computers and tire pressure. |
 
 The native 1920 × 720 instrument panel sits inside a 1080p frame. Titles and the progress line are outside the display. Playback uses presentation order with brief holds and slower card sequences for readability. The videos are silent. Timing in the edit does not measure vehicle acceleration, display latency or frame rate in a car. Some synthetic fields, including trip totals and the other Gauge Detail rows, stay at zero.
-
-## What's new in Beta 3
-
-**Battery voltage keeps one decimal place without rounding up.** The display uses the existing filtered gauge signal. For an indicated 12.59 V it shows **12.5 V**. At 12.99 V it shows **12.9 V**, and 13 V appears as **13.0 V**. Accuracy still depends on the vehicle's sensor and filtering.
-
-[Watch the signal disappear and recover](Videos/Cards/Battery%20voltage.mp4) · [Inspect all voltage cases](Evidence/Voltage.csv)
-
-- The header, dial, Ford and custom detail pages, Ford GT readings and the Min, Now and Max columns use the same tenths rule.
-- The existing gauge reports a position on an 8–18 V scale at 100 counts per volt. Valid positions run from 1 through 999. Integer tenths are `80 + floor(count / 10)`. The number clears on an invalid or clamped sample. A separate unit label can remain visible.
-- The application updates the battery display even when a different page owns the regular gauges. The change reuses the existing sample and refresh path. Charging, battery management, needle calibration, vehicle messages and warning thresholds are unchanged.
 
 ## Choosing a layout
 
@@ -87,6 +80,14 @@ Releasing **OK** early or scrolling off the page cancels a reset. Memory waits f
 **Instrument choices** include air/fuel ratio, axle oil temperature, cylinder-head temperature, engine oil pressure, engine oil temperature, inlet air temperature, transmission fluid temperature, combined vacuum/boost, vacuum and battery voltage. Equipment controls availability. Metric and imperial displays use the cluster's existing unit selection.
 
 **Other information pages** include [Trip 1](Videos/Cards/Trip%201.mp4), [Trip 2](Videos/Cards/Trip%202.mp4) and [Tire Pressure](Videos/Cards/Tire%20Pressure.mp4). The two trip computers keep independent consumption, distance and time statistics. Tire pressure uses four wheel readings. These pages keep their Ford controls and sit outside the Show Gauges cycle.
+
+### Battery voltage
+
+PonyPulse displays the filtered gauge reading to one decimal place without rounding up. For example, **12.59 V** appears as **12.5 V** and **13 V** appears as **13.0 V**. The header, dial, detail pages, Ford GT and MyGauges Memory all use the same rule. The number clears when the signal is unavailable or outside the valid range and returns with the next valid reading.
+
+The gauge uses an 8–18 V scale with 100 counts per volt. For counts 1 through 999, the value in tenths is `80 + floor(count / 10)`. Accuracy depends on the vehicle's sensor and filtering. The display reads the existing signal without affecting charging, battery management or warning thresholds.
+
+[Watch the signal disappear and recover](Videos/Cards/Battery%20voltage.mp4) · [Inspect all voltage cases](Evidence/Voltage.csv)
 
 ### Ford GT
 
@@ -177,21 +178,29 @@ An earlier GT19C replay illustrates the cost of drawing more information. With g
 
 The three Beta 3 acceleration runs used the same 166 presentations per layout. Fox Body averaged **58.64 draws** per presentation, Twin Cowl Wide **66.36** and Ford GT **66.77**. A draw count measures the amount of rendering submitted. It cannot establish the percentage of CPU time used in a car.
 
-The project reached the GT22T road-test milestone by reducing repeated work. Static trim is combined into existing art, animations reuse poses, active pages share instruments, and the display publishes the latest samples on its UI thread. The compact and full Road views take turns. The voltage update adds **32 bytes** to the unpacked display application and **8,368 bytes** to the scene, reuses an existing signal slot and adds no timer or new resource IDs.
+PonyPulse limits repeated work by combining static trim with existing artwork, reusing animation poses and sharing instruments between pages. The display publishes the latest samples on its UI thread. The compact and full Road views take turns. Live battery voltage reuses an existing signal slot and requires no additional timer or resource IDs.
 
 ## Firmware and verification
 
-**Two files changed from GT22T.** Keep the JD application and KD graphics together. The similarly named `14C026-KD` file is unchanged. The release name is external and the original Ford part identifiers remain in place.
+### Vehicle testing
 
-| Firmware | Change from GT22T |
+The owner road-tested **GT22T**, an internal development build, in a **2021 Mustang GT with a manual transmission** and a **2018 Mustang EcoBoost with an automatic**. They reported a highly responsive, stable cluster and very good overall functionality in both cars.
+
+**Beta 3 has been checked offline.** The live voltage display still needs an in-car comparison with a matching diagnostic reading.
+
+### Firmware files
+
+The package contains five files with their original Ford part identifiers. Keep the JD application and KD graphics together. Compared with the internal build used for vehicle testing, the unpacked display application is 32 bytes larger and the scene is 8,368 bytes larger.
+
+| Firmware | Comparison with the road-test build |
 | --- | --- |
 | [MR3T-14C088-JD.VBF](Firmware/MR3T-14C088-JD.VBF) | Display application. One of 59 blocks changed at `0x30000000`. |
 | [MR3T-14C088-KD.VBF](Firmware/MR3T-14C088-KD.VBF) | Graphics and voltage text bindings. One of 85 blocks changed at `0x30000000`. |
-| [JR3T-14C025-JA.vbf](Firmware/JR3T-14C025-JA.vbf) | Identical to GT22T. |
-| [MR3T-14C026-JF.VBF](Firmware/MR3T-14C026-JF.VBF) | Identical to GT22T. |
-| [MR3T-14C026-KD.VBF](Firmware/MR3T-14C026-KD.VBF) | Identical to GT22T. |
+| [JR3T-14C025-JA.vbf](Firmware/JR3T-14C025-JA.vbf) | Identical. |
+| [MR3T-14C026-JF.VBF](Firmware/MR3T-14C026-JF.VBF) | Identical. |
+| [MR3T-14C026-KD.VBF](Firmware/MR3T-14C026-KD.VBF) | Identical. |
 
-[All five before-and-after hashes](GT22T%20to%20Beta%203.csv) · [SHA256SUMS](Firmware/SHA256SUMS) · [QNX session health](Evidence/Health.csv)
+[Internal build comparison](GT22T%20to%20Beta%203.csv) · [SHA256SUMS](Firmware/SHA256SUMS) · [QNX session health](Evidence/Health.csv)
 
 The complete **Beta 3.zip** has SHA-256 `d2a2cf8a3b7fab872c96d2034e4557ba54caa80f1699a0524474d8527840475d`. Its five payloads match the individual VBFs. All 166 original block addresses and both changed QNX image checksums were verified. A clean rebuild from staged inputs reproduced the same ZIP.
 
