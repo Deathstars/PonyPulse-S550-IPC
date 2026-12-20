@@ -1,6 +1,0 @@
-run,build,route,face,normal_start,checkpoints,panels,requested_power_transition,uncommanded_dim,starts,diag_total,diag_peak,diag_ms,hmi_total,hmi_peak,hmi_ms,resets,fatal,thread_warnings,diag_missing,hmi_missing,power_missing,diag_combined_peak,hmi_combined_peak,power_combined_peak,first_lit_pulse,startup_dim_samples,precheck_dim_after_lit,glyph_recycles,sha256
-Beta3BFordGTChecksDriveGTB1,Beta3B,DuoChecks,7,1,80,584,0,0,1,4,4,19837-20587,0,0,,,,4,0,0,0,4,0,0,21,0,0,1,d2a2cf8a3b7fab872c96d2034e4557ba54caa80f1699a0524474d8527840475d
-Beta3BFoxChecksDriveGTB1,Beta3B,DuoChecks,2,1,63,386,0,0,1,0,0,,0,0,,,,0,0,0,0,0,0,0,20,0,0,0,d2a2cf8a3b7fab872c96d2034e4557ba54caa80f1699a0524474d8527840475d
-Beta3BNormalChecksDetailEcoB1,Beta3B,DuoChecks,0,1,15,197,0,0,1,2,2,12638-12888,0,0,,,,0,0,0,0,2,0,0,20,0,0,0,d2a2cf8a3b7fab872c96d2034e4557ba54caa80f1699a0524474d8527840475d
-Beta3BSapphireChecksCardsGTB3,Beta3B,DuoChecks,1,1,46,541,0,0,1,2,2,20775-21025,0,0,,,,4,0,0,0,2,0,0,20,0,0,0,d2a2cf8a3b7fab872c96d2034e4557ba54caa80f1699a0524474d8527840475d
-Beta3BWideChecksDriveGTB1,Beta3B,DuoChecks,6,1,63,386,0,0,1,0,0,,0,0,,,,0,0,0,0,0,0,0,21,0,0,0,d2a2cf8a3b7fab872c96d2034e4557ba54caa80f1699a0524474d8527840475d

@@ -45,9 +45,9 @@ Available modes depend on the car. The demo shows Normal, Sport, Sport+, Track, 
 
 On equipped cars, the Twin Cowl header shows **green for Quiet**, **white for Normal**, **amber for Sport** and **red for Track**. The Road card highlights only Quiet (green) and Track (red) on the car’s exhaust tips.
 
-| Twin Cowl header · Quiet | Road card · Quiet |
+| Twin Cowl header · Quiet | Road card · Track |
 | :---: | :---: |
-| ![Four green exhaust rings in the Twin Cowl header](Screens/Exhaust-Header.png) | ![Four green exhaust tips below the Mustang’s rear bumper](Screens/Exhaust-Tips.png) |
+| ![Four green exhaust rings in the Twin Cowl header](Screens/Exhaust-Header.png) | ![Four red exhaust tips below the Mustang’s rear bumper in Track mode](Screens/Exhaust-Tips.png) |
 
 ### Cards and steering-wheel controls
 
@@ -142,8 +142,6 @@ The emulator uses one Cortex-A9 core and **512 MiB RAM**, including an 80 MiB gr
 We tested different combinations of analog dials, digital readouts and graphics. With more than a few live gauges updating at once, animations became choppy and the cluster lagged badly.
 
 We reduced CPU load by combining static artwork, reusing animation frames and skipping updates for unchanged readings. When several samples arrive between frames, the gauges show the latest value. This keeps all ten layouts responsive while preserving the gauges, live data and animations.
-
-[QNX replay measurements](Evidence/Replay%20timing.csv)
 
 ## Verification
 
