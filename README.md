@@ -129,7 +129,7 @@ The owner confirmed camera-only recognition on a US-market 2021 GT with the **Eu
 
 ### IPC settings for transmission and primary speed units
 
-The [firmware-derived FORScan guide](Cluster_Config.Md) covers transmission (`720-03-02`) and primary speed units (`720-04-02`). Changing the speedometer unit alone does not enable sign recognition.
+The [firmware-derived FORScan guide](Cluster_Config.Md) covers transmission (`720-03-02`) and primary speed units (`720-04-02`).
 
 ## Inside the instrument cluster
 
