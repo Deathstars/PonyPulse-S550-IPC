@@ -1,18 +1,37 @@
-# PonyPulse - Beta 3b
+# PonyPulse - Beta 3c
 
 PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
-[Download Beta 3b](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3b) · [Installation](#installation) · [Card order](#cards-and-steering-wheel-controls) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS) · [Reddit discussion](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
+[Download Beta 3c](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3c) · [Installation](#installation) · [Card order](#cards-and-steering-wheel-controls) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS) · [Reddit discussion](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
 
 > [!IMPORTANT]
-> **Beta 3b is a prerelease for spare-cluster testing.** We verified it in simulation. Physical cluster and road testing are still pending. [Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3) remains available as the previous road-tested release.
+> **Beta 3c is a prerelease for spare-cluster testing.** We verified it in simulation. Physical cluster and road testing are still pending. [Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3) remains available as the previous road-tested release.
 
-## What's new in Beta 3b
+## What's new in Beta 3c
 
-- **Show Gauges** puts Now Playing and Road directly after the three gauges.
-- **Ford GT** adds [Now Playing](#ford-gt) between Boost and Blank.
-- **Appearance Memory** restores the chosen layout when the cluster wakes with its memory intact. Full initialization returns to **Change with drive mode**. Overnight retention still needs a physical test.
-- **Last Call** replaces the Pony opening. The Mach 1 opening remains available.
+### Gauge and page memory
+
+Leave the cluster on **Show Gauges** with three instruments selected. When the cluster wakes with its memory intact, it now returns to that screen with all three gauges. In [Beta 3b](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3b), it could fall back to **Trip / Fuel Info** or show empty gauge slots.
+
+- **Configure MyGauges** remembers up to three choices, including a deliberate empty selection. The checkmarks stay visible while the cluster waits for live readings.
+- **Ford GT** remembers its own card. For example, you can leave Ford GT on **Road** and the other layouts on **Now Playing**. Each resumes its own selection.
+- **Trip / Fuel Info** still opens if you chose it. A delayed startup message can no longer overwrite a newer page choice.
+
+The cluster stores these choices in RAM during sleep. A full reset restores **Trip 1**, clears the gauges and returns Cluster Appearance to **Change with drive mode**. Overnight retention still needs a physical test.
+
+### Display fixes
+
+- **Fox Body** moves the compass heading 60 pixels to the right so it clears the outside temperature. We checked [13° and N](Screens/Fox-Body-Compass.png), 113° and NW, and −40° and SW.
+- **S650 Track** keeps the rising section of the tachometer and levels the bar from 4,000 RPM to the right edge on GT and EcoBoost. The RPM readout lines up with the bar. Calibration, shift points and warning thresholds are unchanged.
+- **S650 Track** now has matching curves around the coolant and fuel scales. The blue background follows the labels on both sides and meets a straight lower edge beneath the media title, temperature and compass.
+
+![S650 Track with a level tachometer, three selected gauges and matching curves around the coolant and fuel scales](Screens/S650-Track.png)
+
+### Also included from Beta 3b
+
+The [Last Call opening screen](Screens/Last-Call.png) replaces the Pony emblem with a blue Mustang GT. The Mach 1 opening remains available. If the cluster retains its settings, **Appearance Memory** restores your chosen layout after the opening finishes.
+
+**Show Gauges** puts Now Playing and Road directly after the three gauges. **Ford GT** adds [Now Playing](#ford-gt) between Boost and Blank.
 
 ![Ford GT](Screens/Ford-GT.png)
 
@@ -105,7 +124,7 @@ The filtered reading displays one decimal without rounding up. **12.59 V** appea
 
 ### Ford GT
 
-![Beta 3b Ford GT showing the Now Playing card beside the gear indicator and the compact road on the left](Screens/Ford-GT-Now-Playing.png)
+![Ford GT showing the Now Playing card beside the gear indicator and the compact road on the left](Screens/Ford-GT-Now-Playing.png)
 
 **Down** cycles through Vacuum → Boost → **Now Playing** → Blank → Road → Vacuum. **Up** reverses the order. GT starts on Vacuum and EcoBoost on Boost.
 
@@ -129,9 +148,9 @@ PonyPulse is designed for **2018–2023 Mustangs** with Ford’s original digita
 > [!WARNING]
 > **Flashing and using this firmware is at your own risk.** Do not proceed if you are unsure how to flash the instrument cluster. The author accepts no responsibility for damage or loss resulting from installation or use.
 
-Use the five matching files from the [Beta 3b firmware ZIP](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/download/beta-3b/PonyPulse-Beta-3b.zip). Check the [SHA-256 manifest](Firmware/SHA256SUMS) before use. The filenames are shared across versions. Avoid mixing files from different releases.
+Use the five matching files from the [Beta 3c firmware ZIP](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/download/beta-3c/PonyPulse-Beta-3c.zip). Check the [SHA-256 manifest](Firmware/SHA256SUMS) before use. The filenames are shared across versions. Keep the Beta 3c JF and JD files together for gauge memory.
 
-We used these setups with earlier firmware. Beta 3b hardware testing is pending.
+We used these setups with earlier firmware. Beta 3c hardware testing is pending.
 
 | Software | Adapter |
 | --- | --- |
@@ -176,8 +195,10 @@ We reduced CPU load by combining static artwork, reusing animation frames and sk
 
 ## Verification
 
-**Beta 3b** passed 80 simulated card loops across the standard and custom layouts and 40 on Ford GT. These checks covered both directions, wraparound and optional cards.
+We checked all 166 firmware blocks and reproduced the **Beta 3c** ZIP byte for byte. In the final QNX simulation, the S650 Track display passed five screen checks. The run completed 116 display updates without warnings or resets.
 
-The QNX emulator displayed both sequences and passed all 19 visual checks. Audio off and restored playback produced the expected Ford GT screens. The run logged one diagnostics warning and no resets or fatal errors.
+During development, we tested the same JF and JD files across 40 simulated display starts and all 130 combinations of zero to three gauges. We checked compass spacing across ten layouts and the S650 Track tachometer on both GT and EcoBoost. Some earlier simulations logged diagnostics warnings.
 
-We road-tested the previous **Beta 3** release on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.
+An earlier Beta 2 simulation recorded a display reset near 5,800 RPM on S650 Track. Two repeat runs passed. This still needs a check on a spare cluster.
+
+We road-tested **Beta 3** on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.

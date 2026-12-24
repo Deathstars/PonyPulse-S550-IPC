@@ -1,6 +1,6 @@
-# PonyPulse Beta 3b · FORScan transmission and speed units
+# PonyPulse Beta 3c · FORScan transmission and speed units
 
-This guide covers the [JF](Firmware/MR3T-14C026-JF.VBF) and [JD](Firmware/MR3T-14C088-JD.VBF) firmware in [PonyPulse Beta 3b](README.md). The hardware observations below come from earlier tests. Beta 3b has only been tested in simulation. For speed-limit signs, see [IPMA settings](README.md#speed-limit-signs-and-forscan).
+This guide covers the [JF](Firmware/MR3T-14C026-JF.VBF) and [JD](Firmware/MR3T-14C088-JD.VBF) firmware in [PonyPulse Beta 3c](README.md). The hardware observations below come from earlier tests. Beta 3c has only been tested in simulation. For speed-limit signs, see [IPMA settings](README.md#speed-limit-signs-and-forscan).
 
 ## As-Built settings
 
