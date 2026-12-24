@@ -1,8 +1,18 @@
-# PonyPulse - Beta 3
+# PonyPulse - Beta 3b
 
 PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 
-[Download Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC/releases/tag/beta-3) · [Installation](#installation) · [Watch the demo](Videos/Sprinted%20Beta%203.mp4) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS) · [Reddit discussion](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
+[Download Beta 3b](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3b) · [Installation](#installation) · [Card order](#cards-and-steering-wheel-controls) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS) · [Reddit discussion](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
+
+> [!IMPORTANT]
+> **Beta 3b is a prerelease for spare-cluster testing.** We verified it in simulation. Physical cluster and road testing are still pending. [Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3) remains available as the previous road-tested release.
+
+## What's new in Beta 3b
+
+- **Show Gauges** puts Now Playing and Road directly after the three gauges.
+- **Ford GT** adds [Now Playing](#ford-gt) between Boost and Blank.
+- **Appearance Memory** restores the chosen layout when the cluster wakes with its memory intact. Full initialization returns to **Change with drive mode**. Overnight retention still needs a physical test.
+- **Last Call** replaces the Pony opening. The Mach 1 opening remains available.
 
 ![Ford GT](Screens/Ford-GT.png)
 
@@ -20,12 +30,14 @@ Have something else in mind? [Share your idea on GitHub](https://github.com/Deat
 
 ## Features
 
-- All original Ford layouts and drive modes remain unchanged. You can use them as usual.
+- All original Ford layouts and drive modes remain available.
 - Ten layouts with MyColor, animated drive modes and live gauges.
 - Steering-wheel cards for vehicle data, shift history, navigation and media.
 - Camera speed limits, lane guidance, blind-spot alerts and adaptive cruise displays.
 
-**QNX demos** use simulated inputs. [Acceleration and drive modes](Videos/Acceleration%20and%20drive%20modes.mp4) · [Card tour](Videos/Card%20tour.mp4) · [Chapter times](Videos/Sprinted%20Beta%203.csv)
+**Beta 3 demo archive** · [Full demo](Videos/Sprinted%20Beta%203.mp4) · [Acceleration and drive modes](Videos/Acceleration%20and%20drive%20modes.mp4) · [Card tour](Videos/Card%20tour.mp4) · [Chapter times](Videos/Sprinted%20Beta%203.csv)
+
+These earlier QNX recordings use simulated inputs and show the previous card order.
 
 ### Choosing a layout
 
@@ -60,18 +72,20 @@ On equipped cars, the Twin Cowl header shows **green for Quiet**, **white for No
 
 ### Cards and steering-wheel controls
 
-Select up to three gauges in **Pony → Gauges → Configure MyGauges**. Open **Show Gauges** and use **Up/Down** to switch cards. [Ford GT](#ford-gt) has its own controls.
+Select up to three gauges in **Pony → Gauges → Configure MyGauges**. Open **Pony → Gauges → Show Gauges**. Press **Down** to move through the table in order or **Up** to go back. [Ford GT](#ford-gt) has its own sequence.
 
-| Card | Display |
-| --- | --- |
-| Road | Lanes, lead vehicle, cruise gap, blind spots and turns |
-| MyGauges | Up to three selected instruments |
-| Steering Angle | Live angle and left/right peaks |
-| Now Playing | Source, title and artist, including Hebrew text |
-| Shift Recap | Last four shifts, RPM and difference from the shift marker |
-| MyGauges Memory | Minimum, current and maximum readings |
-| Gauge Detail | Up to five numeric readings |
-| Accelerometer | G-force with independent reset, where fitted |
+| Down | Card | Display |
+| ---: | --- | --- |
+| 1 | 3 Gauges (MyGauges) | Up to three selected instruments |
+| 2 | Now Playing | Source, title and artist, including Hebrew text |
+| 3 | Road | Lanes, lead vehicle, cruise gap, blind spots and turns |
+| 4 | Shift Recap | Last four shifts, RPM and difference from the shift marker |
+| 5 | Steering Angle | Live angle and left/right peaks |
+| 6 | MyGauges Memory | Minimum, current and maximum readings |
+| 7 | Accelerometer | G-force with independent reset |
+| 8 | Gauge Detail | Up to five numeric readings |
+
+After the last card, **Down** returns to **3 Gauges**. The cluster skips Accelerometer or Gauge Detail if either is unavailable.
 
 Hold **OK for two seconds** on Steering Angle or Memory to reset that card’s peaks. Brief peaks between samples can be missed.
 
@@ -91,9 +105,11 @@ The filtered reading displays one decimal without rounding up. **12.59 V** appea
 
 ### Ford GT
 
-![Ford GT with dotted tach and gear display](Screens/Ford-GT.png)
+![Beta 3b Ford GT showing the Now Playing card beside the gear indicator and the compact road on the left](Screens/Ford-GT-Now-Playing.png)
 
-**Down** cycles through Vacuum → Boost → Blank → Road. **Up** reverses the order. GT starts on Vacuum and EcoBoost on Boost.
+**Down** cycles through Vacuum → Boost → **Now Playing** → Blank → Road → Vacuum. **Up** reverses the order. GT starts on Vacuum and EcoBoost on Boost.
+
+Now Playing shows the source, track title and artist when available. Switching audio off clears the track information and shows **Nothing Playing**.
 
 The red zone starts at 7,500 RPM for GT and 6,400 RPM for EcoBoost. The shift marker is separate. PRNDS, paddles, launch control and active exhaust appear where equipped.
 
@@ -113,7 +129,9 @@ PonyPulse is designed for **2018–2023 Mustangs** with Ford’s original digita
 > [!WARNING]
 > **Flashing and using this firmware is at your own risk.** Do not proceed if you are unsure how to flash the instrument cluster. The author accepts no responsibility for damage or loss resulting from installation or use.
 
-To flash the cluster, use one of the two setups we tested. Other tools may work, but we haven’t tested them.
+Use the five matching files from the [Beta 3b firmware ZIP](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/download/beta-3b/PonyPulse-Beta-3b.zip). Check the [SHA-256 manifest](Firmware/SHA256SUMS) before use. The filenames are shared across versions. Avoid mixing files from different releases.
+
+We used these setups with earlier firmware. Beta 3b hardware testing is pending.
 
 | Software | Adapter |
 | --- | --- |
@@ -124,7 +142,7 @@ To flash the cluster, use one of the two setups we tested. Other tools may work,
 
 ## Speed-limit signs and FORScan
 
-**Traffic Sign Recognition (TSR)** for speed limits is confirmed on **2021–2023 Mustangs**. It remains unverified on **2018–2020 models**.
+Earlier hardware tests confirmed **Traffic Sign Recognition (TSR)** for speed limits on **2021–2023 Mustangs**. It remains unverified on **2018–2020 models**.
 
 The camera module (**IPMA**) reports the limit and its unit. A [single sign](Screens/Speed-Limit.png) appears beside Road or near the speedometer on other Ford cards. It clears after 3.5 seconds without updates. [Cameras can misread signs](https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2025_MustangS650_OM_ENG_version1.pdf#page=250). Follow posted limits.
 
@@ -158,4 +176,8 @@ We reduced CPU load by combining static artwork, reusing animation frames and sk
 
 ## Verification
 
-We road-tested Beta 3 on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.
+**Beta 3b** passed 80 simulated card loops across the standard and custom layouts and 40 on Ford GT. These checks covered both directions, wraparound and optional cards.
+
+The QNX emulator displayed both sequences and passed all 19 visual checks. Audio off and restored playback produced the expected Ford GT screens. The run logged one diagnostics warning and no resets or fatal errors.
+
+We road-tested the previous **Beta 3** release on a **2021 Mustang GT (manual)** and a **2018 Mustang EcoBoost (automatic)**.
