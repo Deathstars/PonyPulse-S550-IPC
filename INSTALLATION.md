@@ -2,7 +2,7 @@
 
 <h1 align="center"><a href="https://mustangflasher.web.app/">👉 Open the PonyPulse Web flasher</a></h1>
 
-[Check compatibility](README.md#compatibility) · [Trouble codes](#read-or-clear-trouble-codes) · [Interrupted flash](#if-programming-stops)
+[Check compatibility](README.md#compatibility) · [In-car Android video](#in-car-android-video) · [Trouble codes](#read-or-clear-trouble-codes) · [Interrupted flash](#if-programming-stops)
 
 For **2018–2023 Mustangs with Ford’s original digital cluster**, the current PonyPulse beta installs entirely in your browser. You don’t need to install a flashing program, buy a software license or unpack a ZIP. PonyPulse downloads and verifies the five matching files for you.
 
@@ -62,6 +62,14 @@ Use **Clear all DTCs** only when you intend to clear supported codes across modu
 ## If programming stops
 
 If you see **Flash unconfirmed**, keep 12 V power connected and export the report. Programming won’t resume automatically. Follow the on-screen **Recovery** instructions for an interrupted flash. Recovery uses the full five-file package and requires a fresh connection check. If you’re unsure of the cluster’s state, [ask for help](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/issues/new) before trying again.
+
+## In-car Android video
+
+Filmed inside the Mustang, this 16-second clip shows PonyPulse Web on an Android phone writing the second of five firmware files to the digital instrument cluster (IPC). The clip ends while the transfer is still in progress. Keep power and USB connected until **Reboot verified** appears.
+
+https://github.com/user-attachments/assets/35db3ef5-bc87-4ca3-94c9-234ba11ba3d8
+
+[Download the original MP4 (3.1 MB)](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/raw/refs/heads/main/Videos/Android-IPC-flash.mp4)
 
 ## Android screenshots
 

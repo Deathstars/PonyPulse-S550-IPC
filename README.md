@@ -149,7 +149,7 @@ PonyPulse is designed for **2018–2023 Mustangs** with Ford’s original digita
 
 ## Installation
 
-**[Open PonyPulse Web](https://mustangflasher.web.app/)** · **[Follow the illustrated installation guide](INSTALLATION.md)**
+**[Open PonyPulse Web](https://mustangflasher.web.app/)** · **[Follow the illustrated installation guide](INSTALLATION.md)** · **[▶ Watch the in-car Android flash](#android-flashing-proof-of-concept)**
 
 We recommend the **wired vLinker FS USB adapter** for flashing your Mustang’s digital cluster with PonyPulse Web.
 
@@ -169,6 +169,14 @@ We’ve tested the flasher on **Windows**, **macOS** and **Android with USB OTG*
 ![PonyPulse Web on desktop with Download firmware and Connect vLinker FS side by side](Screens/Web/desktop-02-download.png)
 
 *Desktop demo with a test account. The [desktop walkthrough](INSTALLATION.md) shows each step through the final reboot check. [Android screenshots](INSTALLATION.md#android-screenshots) are available too.*
+
+### Android flashing proof of concept
+
+Filmed inside the Mustang, this 16-second clip shows PonyPulse Web on an Android phone writing the second of five firmware files to the digital instrument cluster (IPC). The clip ends while the transfer is still in progress. Keep power and USB connected until **Reboot verified** appears.
+
+https://github.com/user-attachments/assets/35db3ef5-bc87-4ca3-94c9-234ba11ba3d8
+
+[Download the original MP4 (3.1 MB)](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/raw/refs/heads/main/Videos/Android-IPC-flash.mp4)
 
 ### Diagnostics and feature requests
 
