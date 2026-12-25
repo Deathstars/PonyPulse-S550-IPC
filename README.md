@@ -1,11 +1,11 @@
-# PonyPulse - Beta 3c
+# PonyPulse for the S550 Mustang
 
-PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
+PonyPulse is custom firmware for Ford’s digital instrument cluster. It offers ten layouts, live gauges and cards you control from the steering wheel. **[Open the PonyPulse Web flasher](https://mustangflasher.web.app/)** to install the current beta with a USB vLinker FS. The entire flash runs in your browser. There’s no flashing software to install or license to buy.
 
-[Download Beta 3c](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3c) · [Installation](#installation) · [Card order](#cards-and-steering-wheel-controls) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS) · [Reddit discussion](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
+[Installation](#installation) · [Step-by-step screenshots](INSTALLATION.md) · [Layouts](#choosing-a-layout) · [Card order](#cards-and-steering-wheel-controls) · [Speed-limit signs](#speed-limit-signs-and-forscan) · [Mustang6G](https://www.mustang6g.com/forums/threads/digital-ipc-mod-for-the-s550-new-layouts-tsr-support-and-more.236097/) · [Reddit](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
 
 > [!IMPORTANT]
-> **Beta 3c is a prerelease cluster testing.** 
+> **Beta 3c is a prerelease.** Hardware testing of this build is pending. Check the version shown beside **Firmware** in the flasher before you start.
 
 ## What's new in Beta 3c
 
@@ -145,19 +145,32 @@ PonyPulse is designed for **2018–2023 Mustangs** with Ford’s original digita
 
 ## Installation
 
+**[Open PonyPulse Web](https://mustangflasher.web.app/)** · **[Follow the illustrated installation guide](INSTALLATION.md)**
+
+We’ve tested the flasher on **Windows**, **macOS** and **Android with USB OTG**. Use Chrome or Edge on a computer, or Chrome on Android. Android flashing is experimental. You don’t need FORScan, UCDS, a separate software license or a separate ZIP download for this installation.
+
 > [!WARNING]
 > **Flashing and using this firmware is at your own risk.** Do not proceed if you are unsure how to flash the instrument cluster. The author accepts no responsibility for damage or loss resulting from installation or use.
+>
+> Park the car. Keep the ignition **ON** and the engine **OFF**. Use a 12 V charger to hold the battery **above 12.6 V** throughout programming. An interruption can leave the cluster unusable.
 
-Use the five matching files from the [Beta 3c firmware ZIP](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/download/beta-3c/PonyPulse-Beta-3c.zip). Check the [SHA-256 manifest](Firmware/SHA256SUMS) before use. The filenames are shared across versions. Keep the Beta 3c JF and JD files together for gauge memory.
+1. Choose **Continue → Sign in → Sign in with Google**. New accounts get the default release automatically.
+2. In **Normal** mode, select **Download firmware**. Leave **Full firmware** selected and wait for **5/5 verified**.
+3. Plug the **vLinker FS** into the OBD-II port and your device. Close other apps using the adapter. Choose **Connect vLinker FS** and select it in the browser.
+4. Check the cluster, voltage and engine status. Within 60 seconds, choose **Review & Flash**. Check the plan, confirm the power requirements, type `FLASH` and select **Start flash**.
+5. Keep the tab visible, the device awake and online, and the USB cable connected until **Reboot verified**.
 
-We used these setups with earlier firmware. Beta 3c hardware testing is pending.
+![PonyPulse Web on desktop with Download firmware and Connect vLinker FS side by side](Screens/Web/desktop-02-download.png)
 
-| Software | Adapter |
-| --- | --- |
-| FORScan 2.4 beta | vLinker FS |
-| UCDS | UCDS V5 |
+*Desktop demo with a test account. The [walkthrough](INSTALLATION.md) also shows the Android screens, flash progress and final reboot check.*
 
-[Five firmware files](Firmware/) · [SHA-256 checksums](Firmware/SHA256SUMS)
+### Diagnostics and feature requests
+
+Open **Connection → DTCs** without signing in to read or clear supported diagnostic trouble codes, including check-engine codes. Save the report before clearing. Codes can return if the underlying fault remains.
+
+We’re considering **mph ↔ km/h** switching and **260 or 300 km/h** speedometer scales inspired by the Mach 1, Bullitt and Shelby. These would change the display only. They aren’t available in the web flasher yet. [Request a feature](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/issues/new) and tell us your model year, trim and what you’d like to change.
+
+[Beta 3c release notes](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3c) · [Archived firmware files](Firmware/) · [SHA-256 checksums](Firmware/SHA256SUMS)
 
 ## Speed-limit signs and FORScan
 
