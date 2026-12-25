@@ -5,7 +5,7 @@ PonyPulse is custom firmware for the Mustang S550 digital instrument cluster.
 [Download Beta 3c](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3c) · [Installation](#installation) · [Card order](#cards-and-steering-wheel-controls) · [FORScan](#speed-limit-signs-and-forscan) · [Checksums](Firmware/SHA256SUMS) · [Reddit discussion](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
 
 > [!IMPORTANT]
-> **Beta 3c is a prerelease for spare-cluster testing.** We verified it in simulation. Physical cluster and road testing are still pending. [Beta 3](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/releases/tag/beta-3) remains available as the previous road-tested release.
+> **Beta 3c is a prerelease cluster testing.** 
 
 ## What's new in Beta 3c
 
