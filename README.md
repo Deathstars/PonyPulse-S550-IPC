@@ -1,6 +1,10 @@
 # PonyPulse for the S550 Mustang
 
-PonyPulse is custom firmware for Ford’s digital instrument cluster. It offers ten layouts, live gauges and cards you control from the steering wheel. **[Open the PonyPulse Web flasher](https://mustangflasher.web.app/)** to install the current beta with a USB vLinker FS. The entire flash runs in your browser. There’s no flashing software to install or license to buy.
+<h1 align="center"><a href="https://mustangflasher.web.app/">👉 Open the PonyPulse Web flasher</a></h1>
+
+**Install the current beta with a USB vLinker FS.** The entire flash runs in your browser. There’s no flashing software to install or license to buy.
+
+PonyPulse is custom firmware for Ford’s digital instrument cluster. It offers ten layouts, live gauges and cards you control from the steering wheel.
 
 [Installation](#installation) · [Step-by-step screenshots](INSTALLATION.md) · [Layouts](#choosing-a-layout) · [Card order](#cards-and-steering-wheel-controls) · [Speed-limit signs](#speed-limit-signs-and-forscan) · [Mustang6G](https://www.mustang6g.com/forums/threads/digital-ipc-mod-for-the-s550-new-layouts-tsr-support-and-more.236097/) · [Reddit](https://www.reddit.com/r/Mustang/comments/1ye0c6k/four_new_layouts_and_camerabased_speed_signs_on/)
 

@@ -1,6 +1,8 @@
 # Flash your S550 digital cluster with PonyPulse Web
 
-**[Open the flasher](https://mustangflasher.web.app/)** · [Check compatibility](README.md#compatibility) · [Trouble codes](#read-or-clear-trouble-codes) · [Interrupted flash](#if-programming-stops)
+<h1 align="center"><a href="https://mustangflasher.web.app/">👉 Open the PonyPulse Web flasher</a></h1>
+
+[Check compatibility](README.md#compatibility) · [Trouble codes](#read-or-clear-trouble-codes) · [Interrupted flash](#if-programming-stops)
 
 For **2018–2023 Mustangs with Ford’s original digital cluster**, the current PonyPulse beta installs entirely in your browser. You don’t need to install a flashing program, buy a software license or unpack a ZIP. PonyPulse downloads and verifies the five matching files for you.
 
