@@ -17,7 +17,7 @@ For **2018–2023 Mustangs with Ford’s original digital cluster**, the current
 - **Android with USB OTG** — Use Chrome with a fully charged phone. Turn off battery saver, keep Chrome visible and leave the phone unlocked. **Android flashing is experimental.**
 - **Internet** — Stay online. Allow enough time for the estimate shown after the download.
 
-*These screenshots show the real web interface with a test account, simulated vLinker FS, cluster and firmware. “Demo,” file sizes and transfer times are examples. Use the version and estimate on your own screen. On desktop, [Firmware and Connection appear side by side](Screens/Web/desktop-02-download.png).*
+*These screenshots show the real web interface with a test account, simulated vLinker FS, cluster and firmware. “Demo,” file sizes and transfer times are examples. Use the version and estimate on your own screen. On Windows and macOS, Firmware is on the left and Connection is on the right. Click any screenshot to enlarge it. [Using Android? See the phone screens.](#android-screenshots)*
 
 ## Sign in and download the firmware
 
@@ -25,9 +25,9 @@ For **2018–2023 Mustangs with Ford’s original digital cluster**, the current
 2. Leave **Normal** selected. Open **Firmware**, check the version next to the heading and choose **Download firmware**. The first download is about 52 MB.
 3. Wait for **5/5 verified**. Keep **Full firmware** selected. If any file fails verification, stop here.
 
-| 1 · Sign in | 2 · Download firmware | 3 · Verify all five files |
-| :---: | :---: | :---: |
-| ![Google sign-in prompt for a new account](Screens/Web/01-sign-in.png) | ![Download firmware button in Normal mode](Screens/Web/02-download.png) | ![Full firmware selected with 5/5 verified](Screens/Web/03-verified.png) |
+| Sign in with Google | Download firmware |
+| :---: | :---: |
+| ![Desktop account dialog for a new Google user](Screens/Web/desktop-01-sign-in.png) | ![Desktop Normal mode and Download firmware button](Screens/Web/desktop-02-download.png) |
 
 ## Connect the vLinker FS and review the plan
 
@@ -35,19 +35,23 @@ For **2018–2023 Mustangs with Ford’s original digital cluster**, the current
 5. Look for **Cluster identified** and **Ready to flash**. Check the cluster details, **3 Mbps**, **Engine OFF (0 RPM)** and **above 12.6 V**. The gauge picture is a reference image. Use the readings below it.
 6. Choose **Review & Flash** within 60 seconds of identification. If the check expires, reconnect. Review the version, all five files and the target cluster. Only when the power and connection requirements are met, tick the box, type `FLASH` and select **Start flash**.
 
-| 4 · Connect the adapter | 5 · Check the readings | 6 · Confirm the plan |
-| :---: | :---: | :---: |
-| ![Connection tab with Connect vLinker FS](Screens/Web/04-connect.png) | ![Simulated cluster identified at 3 Mbps, 13.1 V and 0 RPM](Screens/Web/05-ready.png) | ![Normal flash plan with the acknowledgement, FLASH and Start flash](Screens/Web/06-review.png) |
+| Verify all five files | Check the vLinker FS connection |
+| :---: | :---: |
+| ![Desktop full package with 5/5 verified and Connect vLinker FS](Screens/Web/desktop-03-verified.png) | ![Desktop showing Cluster identified, 3 Mbps, 13.1 V, 0 RPM and Review & Flash](Screens/Web/desktop-04-connected.png) |
 
 ## Wait for the cluster to reboot
+
+| Confirm the flash plan | Monitor the transfer |
+| :---: | :---: |
+| ![Desktop confirmation with FLASH entered and Start flash enabled](Screens/Web/desktop-05-review.png) | ![Desktop programming progress, active file and verified blocks](Screens/Web/desktop-06-flashing.png) |
 
 7. Keep the tab in front and the screen awake. Stay online. Leave the ignition on, engine off, charger connected and USB cable in place.
 8. **Wait for Reboot verified**, even after the transfer reaches 100%. Use **Export report** to save a copy. On Android, PonyPulse removes the downloaded files after a verified reboot.
 9. Choose **Done** or open **Read & Clear Post-Flash DTCs** to check for codes. Opening the panel doesn’t clear anything.
 
-| 7 · Programming | 8 · Reboot verified | 9 · Optional diagnostics |
-| :---: | :---: | :---: |
-| ![Transfer progress with the screen awake](Screens/Web/07-flashing.png) | ![Successful simulated reboot and Export report button](Screens/Web/08-complete.png) | ![Read DTCs and Clear all DTCs are separate actions](Screens/Web/09-diagnostics.png) |
+| Wait for Reboot verified | Optional diagnostics |
+| :---: | :---: |
+| ![Desktop Flash complete with Reboot verified and report export](Screens/Web/desktop-07-complete.png) | ![Desktop diagnostics with separate read and clear controls](Screens/Web/desktop-08-diagnostics.png) |
 
 ## Read or clear trouble codes
 
@@ -58,5 +62,26 @@ Use **Clear all DTCs** only when you intend to clear supported codes across modu
 ## If programming stops
 
 If you see **Flash unconfirmed**, keep 12 V power connected and export the report. Programming won’t resume automatically. Follow the on-screen **Recovery** instructions for an interrupted flash. Recovery uses the full five-file package and requires a fresh connection check. If you’re unsure of the cluster’s state, [ask for help](https://github.com/Deathstars/PonyPulse-S550-IPC-Firmware/issues/new) before trying again.
+
+## Android screenshots
+
+On Android with USB OTG, use Chrome and switch between the **Firmware** and **Connection** tabs. Leave the phone unlocked and Chrome visible throughout. Android flashing is experimental.
+
+<details>
+<summary>Show the same steps on Android</summary>
+
+| 1 · Sign in | 2 · Download firmware | 3 · Verify all five files |
+| :---: | :---: | :---: |
+| ![Google sign-in prompt for a new account](Screens/Web/01-sign-in.png) | ![Download firmware button in Normal mode](Screens/Web/02-download.png) | ![Full firmware selected with 5/5 verified](Screens/Web/03-verified.png) |
+
+| 4 · Connect the adapter | 5 · Check the readings | 6 · Confirm the plan |
+| :---: | :---: | :---: |
+| ![Connection tab with Connect vLinker FS](Screens/Web/04-connect.png) | ![Simulated cluster identified at 3 Mbps, 13.1 V and 0 RPM](Screens/Web/05-ready.png) | ![Normal flash plan with the acknowledgement, FLASH and Start flash](Screens/Web/06-review.png) |
+
+| 7 · Programming | 8 · Reboot verified | 9 · Optional diagnostics |
+| :---: | :---: | :---: |
+| ![Transfer progress with the screen awake](Screens/Web/07-flashing.png) | ![Successful simulated reboot and Export report button](Screens/Web/08-complete.png) | ![Read DTCs and Clear all DTCs are separate actions](Screens/Web/09-diagnostics.png) |
+
+</details>
 
 [Back to the README](README.md) · [Open PonyPulse Web](https://mustangflasher.web.app/)

@@ -166,7 +166,7 @@ We’ve tested the flasher on **Windows**, **macOS** and **Android with USB OTG*
 
 ![PonyPulse Web on desktop with Download firmware and Connect vLinker FS side by side](Screens/Web/desktop-02-download.png)
 
-*Desktop demo with a test account. The [walkthrough](INSTALLATION.md) also shows the Android screens, flash progress and final reboot check.*
+*Desktop demo with a test account. The [desktop walkthrough](INSTALLATION.md) shows each step through the final reboot check. [Android screenshots](INSTALLATION.md#android-screenshots) are available too.*
 
 ### Diagnostics and feature requests
 
