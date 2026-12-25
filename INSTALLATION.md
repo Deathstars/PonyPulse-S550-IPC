@@ -12,7 +12,7 @@ For **2018–2023 Mustangs with Ford’s original digital cluster**, the current
 ## Before you start
 
 - **Vehicle** — Park safely. Connect a 12 V battery charger that can maintain **above 12.6 V** throughout the flash. Turn the ignition **ON** and leave the engine **OFF**.
-- **Adapter** — Use a wired **vLinker FS**. Close FORScan, Torque and any other app that might be using it.
+- **Adapter** — We recommend the **wired vLinker FS USB adapter**. Close FORScan, Torque and any other app that might be using it.
 - **Windows or macOS** — Open Chrome or Edge, plug your laptop into power and disable sleep.
 - **Android with USB OTG** — Use Chrome with a fully charged phone. Turn off battery saver, keep Chrome visible and leave the phone unlocked. **Android flashing is experimental.**
 - **Internet** — Stay online. Allow enough time for the estimate shown after the download.

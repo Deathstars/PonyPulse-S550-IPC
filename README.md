@@ -151,6 +151,8 @@ PonyPulse is designed for **2018–2023 Mustangs** with Ford’s original digita
 
 **[Open PonyPulse Web](https://mustangflasher.web.app/)** · **[Follow the illustrated installation guide](INSTALLATION.md)**
 
+We recommend the **wired vLinker FS USB adapter** for flashing your Mustang’s digital cluster with PonyPulse Web.
+
 We’ve tested the flasher on **Windows**, **macOS** and **Android with USB OTG**. Use Chrome or Edge on a computer, or Chrome on Android. Android flashing is experimental. You don’t need FORScan, UCDS, a separate software license or a separate ZIP download for this installation.
 
 > [!WARNING]
