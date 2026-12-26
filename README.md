@@ -188,15 +188,29 @@ We’re considering **mph ↔ km/h** switching and **260 or 300 km/h** speedomet
 
 ## Speed-limit signs and FORScan
 
-Earlier hardware tests confirmed **Traffic Sign Recognition (TSR)** for speed limits on **2021–2023 Mustangs**. It remains unverified on **2018–2020 models**.
+**Traffic Sign Recognition (TSR)** displayed speed limits with **`D2` on a 2018 EcoBoost** and **`D3` on a 2021 GT**. Earlier tests confirmed speed-limit recognition on 2021–2023 Mustangs. We haven’t verified it on 2019–2020 models.
 
 The camera module (**IPMA**) reports the limit and its unit. A [single sign](Screens/Speed-Limit.png) appears beside Road or near the speedometer on other Ford cards. It clears after 3.5 seconds without updates. [Cameras can misread signs](https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2025_MustangS650_OM_ENG_version1.pdf#page=250). Follow posted limits.
 
 ### IPMA settings for camera recognition
 
-The owner confirmed camera-only recognition on a US-market 2021 GT with the region set to **Europe** and camera `F1F1 = 03`.
+The 2018 EcoBoost and 2021 GT used camera-only recognition in Israel. Both had **Europe / Rest of World** selected and returned `F1F1 = 03`. Check the IPMA part number before comparing settings.
 
-**FORScan → IPMA Module configuration (AS BUILT format)**. Back up the original data. These rows include checksums and apply to the tested GT only. Preserve other fields and verify readback.
+In **FORScan → IPMA Module configuration (AS BUILT format)**, save a backup first. These examples include checksums. Preserve your car’s other fields and verify the readback. Don’t copy complete rows between cars.
+
+#### 2018 EcoBoost · `JR3T-19H406-CF`
+
+With `D3`, the cluster showed no sign. The camera reported 30, 50 and 70 km/h but marked all three limits as outdated. The owner confirmed that speed limits appeared after switching to `D2` in `706-01-01`.
+
+| IPMA row | Before | With `D2` | Setting |
+| --- | --- | --- | --- |
+| `706-01-01` | `0906 99D3 A933` | **`0906 99D2 A932`** | Camera-only mode, `D3` → `D2` |
+| `706-01-02` | `1015 5535 601F` | `1015 5535 601F` | Europe / Rest of World, unchanged |
+| `706-02-03` | `0000 0000 0012` | `0000 0000 0012` | Profile preferences unchanged |
+
+The `D2` example includes the calculated checksum (`32`). We don’t have a FORScan readback or CAN log after the change.
+
+#### 2021 GT (US market) · `MR3T-19H406-CE`
 
 | IPMA row | Original | Tested | Setting |
 | --- | --- | --- | --- |
